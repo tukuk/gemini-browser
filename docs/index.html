@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Gemini Desktop - Native AI client for Windows, macOS, & Linux</title>
+        <link rel="canonical" href="https://bwendell.github.io/gemini-desktop/" />
+        <meta
+            name="description"
+            content="Get the native desktop experience for Google Gemini on Windows, macOS, and Linux. Features global hotkeys, Spotlight-style Quick Chat, and zero data collection."
+        />
+        <meta
+            name="keywords"
+            content="Gemini, Google Gemini, Desktop Client, Windows, macOS, Linux, Electron, AI, Artificial Intelligence, Wrapper, Productivity"
+        />
+
+        <!-- Social Meta Tags -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://bwendell.github.io/gemini-desktop/" />
+        <meta property="og:title" content="Gemini Desktop - Native AI client for Windows, macOS, & Linux" />
+        <meta
+            property="og:description"
+            content="The privacy-first, native desktop client for Google Gemini. Features global hotkeys, Spotlight-style Quick Chat, and zero data collection."
+        />
+        <meta property="og:image" content="https://bwendell.github.io/gemini-desktop/assets/hero.png" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://bwendell.github.io/gemini-desktop/" />
+        <meta property="twitter:title" content="Gemini Desktop - Native AI client for Windows, macOS, & Linux" />
+        <meta
+            property="twitter:description"
+            content="The privacy-first, native desktop client for Google Gemini. Features global hotkeys, Spotlight-style Quick Chat, and zero data collection."
+        />
+        <meta property="twitter:image" content="https://bwendell.github.io/gemini-desktop/assets/hero.png" />
+
+        <link rel="icon" href="assets/favicon.png" />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <!-- FontAwesome for Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+        <!-- Structured Data -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "Gemini Desktop",
+                "operatingSystem": "Windows, macOS, Linux",
+                "applicationCategory": "ProductivityApplication",
+                "description": "Native desktop client for Google Gemini with global hotkeys and privacy-first design.",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "author": {
+                    "@type": "Person",
+                    "name": "Ben Wendell"
+                },
+                "url": "https://bwendell.github.io/gemini-desktop/"
+            }
+        </script>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="logo"><i class="fa-solid fa-sparkles"></i> Gemini Desktop</div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#download">Download</a>
+                <a href="https://github.com/bwendell/gemini-desktop" target="_blank" class="github-link"
+                    ><i class="fa-brands fa-github"></i> GitHub</a
+                >
+            </div>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div
+                        class="status-banner"
+                        style="
+                            margin-bottom: 2rem;
+                            padding: 0.85rem 1.25rem;
+                            border: 1px solid rgba(255, 193, 7, 0.4);
+                            border-radius: 12px;
+                            background: rgba(255, 193, 7, 0.08);
+                            color: #ffd54f;
+                            font-size: 0.95rem;
+                        "
+                    >
+                        <strong>Project status:</strong> Gemini Desktop is on hiatus and not actively maintained
+                        (July&nbsp;2026). The app still works and downloads remain available.
+                        <a
+                            href="https://github.com/bwendell/gemini-desktop/issues/389"
+                            style="color: #ffd54f; text-decoration: underline"
+                            >Read the announcement</a
+                        >.
+                    </div>
+                    <h1>Native Google Gemini Desktop Client: <span class="gradient-text">Gemini, but better.</span></h1>
+                    <p class="hero-subtitle">
+                        Experience Google Gemini as a native desktop app with global hotkeys, seamless workflow
+                        integration, and privacy at its core.
+                    </p>
+                    <div class="cta-group">
+                        <a href="https://github.com/bwendell/gemini-desktop/releases/latest" class="btn btn-primary"
+                            ><i class="fa-brands fa-windows"></i> Download for Windows</a
+                        >
+                        <a href="https://github.com/bwendell/gemini-desktop/releases/latest" class="btn btn-secondary"
+                            >Other Platforms</a
+                        >
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <img src="assets/hero.png" alt="Gemini Desktop App Interface" class="hero-img" />
+                    <div class="glow-effect"></div>
+                </div>
+            </div>
+        </header>
+
+        <section id="features" class="features">
+            <div class="section-header">
+                <h2>Supercharge Your Workflow</h2>
+                <p>Designed for power users who want AI at their fingertips without breaking their flow.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Spotlight Quick Chat</h3>
+                    <p>
+                        Press <code>Ctrl+Shift+Space</code> anywhere to summon a floating command center. Ask, copy, and
+                        dismiss without leaving your app.
+                    </p>
+                    <img
+                        src="assets/feature-quick-chat.png"
+                        alt="Gemini Desktop Quick Chat Feature"
+                        class="feature-img"
+                    />
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon"><i class="fa-solid fa-user-secret"></i></div>
+                    <h3>Peek and Hide</h3>
+                    <p>
+                        Need privacy? Press <code>Ctrl+Shift+Space</code> to instantly vanish the app to the tray. Your
+                        chats are safe and out of sight.
+                    </p>
+                    <img
+                        src="assets/feature-stealth.png"
+                        alt="Gemini Desktop Peek and Hide Feature"
+                        class="feature-img"
+                    />
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>Native & Fast</h3>
+                    <p>
+                        Not just a web wrapper. Global hotkeys, always-on-top mode, and system tray integration make it
+                        a true desktop citizen.
+                    </p>
+                    <!-- Placeholder for standard aesthetic if no specific image -->
+                    <div class="feature-visual-placeholder">
+                        <i class="fa-brands fa-electron fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="details">
+            <div class="detail-row">
+                <div class="detail-text">
+                    <h3>Always On Top</h3>
+                    <p>
+                        Pin the conversation. Keep Gemini visible while you code, write, or research in other windows.
+                        Never lose context again.
+                    </p>
+                </div>
+                <div class="detail-visual">
+                    <div class="mock-window small">
+                        <div class="title-bar">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        </div>
+                        <div class="content">Coding...</div>
+                    </div>
+                    <div class="mock-window floating">
+                        <div class="title-bar active">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        </div>
+                        <div class="content">Gemini: Here's the fix...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery">
+            <div class="section-header">
+                <h2>Experience the Future</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/settings-image.png" alt="Gemini Desktop Settings Interface" />
+                    <div class="gallery-caption">Advanced Customization</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/coding-mockup.png" alt="Gemini Desktop Coding Mode" />
+                    <div class="gallery-caption">Developer Focused</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="privacy" id="privacy">
+            <div class="privacy-container">
+                <h2>Zero Telemetry. <br />100% Privacy.</h2>
+                <p>
+                    We don't collect your data. Authentication happens directly with Google. The code is open source for
+                    you to verify.
+                </p>
+                <div class="privacy-badges">
+                    <div class="badge"><i class="fa-solid fa-shield-halved"></i> No Tracking</div>
+                    <div class="badge"><i class="fa-solid fa-code"></i> Open Source</div>
+                    <div class="badge"><i class="fa-brands fa-google"></i> Direct Auth</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="stability">
+            <div class="section-header">
+                <h2>Engineered for Stability</h2>
+                <p>Reliability isn't an afterthought. It's built in.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="card-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <h3>E2E Tested</h3>
+                    <p>
+                        Critical user flows are verified with automated end-to-end tests to ensure the app works as
+                        expected, every release.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon"><i class="fa-solid fa-bug-slash"></i></div>
+                    <h3>Regression Defense</h3>
+                    <p>
+                        Our comprehensive test suite runs on every change, catching potential regressions before they
+                        ever reach your desktop.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon"><i class="fa-brands fa-github"></i></div>
+                    <h3>Open Quality</h3>
+                    <p>
+                        Our testing infrastructure is open source. Inspect our methods, run the suite yourself, and
+                        trust the build.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer id="download">
+            <div class="footer-content">
+                <div class="footer-logo">Gemini Desktop</div>
+                <p>The unofficial desktop client that gives you superpowers.</p>
+                <div class="social-links">
+                    <a href="https://github.com/bwendell/gemini-desktop"><i class="fa-brands fa-github"></i></a>
+                </div>
+                <p class="copyright">© 2025 Ben Wendell. Not affiliated with Google.</p>
+            </div>
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+</html>

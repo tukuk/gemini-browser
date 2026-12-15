@@ -1,0 +1,75 @@
+# =============================================================================
+# Atomic Build Workflow (DO NOT USE)
+# =============================================================================
+#
+# This reusable workflow handles the build process.
+# It is designed to be called by other workflows, executing:
+#   - Frontend Build
+#   - Electron Backend Build
+#   - Artifact Upload (frontend-dist, electron-dist)
+#
+# =============================================================================
+
+name: Build (DO NOT USE)
+
+on:
+    workflow_call:
+
+# =============================================================================
+# Permissions
+# =============================================================================
+# Restrict default GITHUB_TOKEN permissions (OpenSSF Scorecard best practice)
+# Jobs declare their own permissions as needed
+permissions: {}
+
+env:
+    NODE_VERSION: '20'
+    CI: true
+    npm_config_fetch_retries: '3'
+    npm_config_fetch_retry_mintimeout: '10000'
+    npm_config_fetch_retry_maxtimeout: '60000'
+
+jobs:
+    build:
+        name: Build Application
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: 'npm'
+
+            - name: Install Dependencies
+              uses: ./.github/actions/retry-command
+              with:
+                  command: npm ci --prefer-offline
+
+            - name: Build Frontend
+              run: npm run build
+              env:
+                  NODE_ENV: production
+
+            - name: Build Electron Backend
+              run: npm run build:electron
+
+            # Upload build outputs for use by test and release workflows
+            - name: Upload Frontend Build
+              uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4
+              with:
+                  name: frontend-dist
+                  path: dist/
+                  retention-days: 1
+
+            - name: Upload Electron Build
+              uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v4
+              with:
+                  name: electron-dist
+                  path: dist-electron/
+                  retention-days: 1

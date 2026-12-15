@@ -1,0 +1,28 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "CommonJS",
+        "moduleResolution": "Node",
+        "types": ["node"],
+        "outDir": "dist-electron",
+        "rootDir": "src",
+        "esModuleInterop": true,
+        "resolveJsonModule": true,
+        "strict": true,
+        "noImplicitAny": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUncheckedIndexedAccess": true,
+        "noImplicitReturns": true,
+        "baseUrl": ".",
+        "ignoreDeprecations": "5.0",
+        "paths": {
+            "@shared/*": ["src/shared/*"]
+        }
+    },
+    "include": ["src/main/**/*", "src/preload/**/*", "src/shared/**/*", "src/types/**/*"],
+    "exclude": ["src/main/**/*.test.ts", "src/main/test/**"]
+}

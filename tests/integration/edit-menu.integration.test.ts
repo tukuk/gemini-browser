@@ -1,0 +1,50 @@
+import { browser, expect } from '@wdio/globals';
+
+import { executeWithElectron, getMainProcessPlatform, waitForAppReady } from './helpers/integrationUtils';
+
+describe('Edit Menu Integration', () => {
+    before(async () => {
+        await waitForAppReady();
+    });
+
+    for (const targetPlatform of ['darwin', 'win32', 'linux'] as const) {
+        it(`should include Edit menu with expected roles on ${targetPlatform}`, async function () {
+            const currentPlatform = await getMainProcessPlatform();
+            if (currentPlatform !== targetPlatform) {
+                this.skip();
+            }
+
+            const expectedRoles = ['undo', 'redo', 'cut', 'copy', 'paste', 'delete', 'selectall'];
+            const fetchEditMenu = async () =>
+                executeWithElectron((electron) => {
+                    const appMenu = electron.Menu.getApplicationMenu();
+                    const editMenu = appMenu?.items.find((item) => item.label === 'Edit');
+                    const roles = (editMenu?.submenu?.items ?? [])
+                        .map((item) => item.role)
+                        .flatMap((role) => (typeof role === 'string' ? [role.toLowerCase()] : []));
+
+                    return {
+                        hasEditMenu: Boolean(editMenu),
+                        roles,
+                    };
+                });
+
+            await browser.waitUntil(
+                async () => {
+                    const currentMenu = await fetchEditMenu();
+                    return currentMenu.hasEditMenu;
+                },
+                {
+                    timeout: 10000,
+                    interval: 250,
+                    timeoutMsg: `Edit menu was not available for ${targetPlatform}`,
+                }
+            );
+
+            const result = await fetchEditMenu();
+
+            expect(result.hasEditMenu).toBe(true);
+            expect(result.roles).toEqual(expect.arrayContaining(expectedRoles));
+        });
+    }
+});

@@ -1,0 +1,373 @@
+.workspace {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.workspace__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 48px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.workspace__project-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 130px;
+    max-width: 240px;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+.workspace__project-name strong,
+.workspace__active-file {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.workspace__project-name > span {
+    color: var(--accent-color);
+    font-size: 17px;
+}
+
+.workspace__active-file {
+    flex: 1;
+    color: var(--text-secondary);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-size: 12px;
+}
+
+.workspace__actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.workspace__button,
+.workspace__new-file button {
+    min-height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.workspace__button:hover:not(:disabled),
+.workspace__new-file button:hover:not(:disabled) {
+    background: var(--hover-bg);
+}
+
+.workspace__button:focus-visible,
+.workspace__new-file button:focus-visible,
+.workspace__new-file input:focus-visible,
+.workspace__file:focus-visible,
+.workspace__tab:focus-visible,
+.workspace__tab-close:focus-visible,
+.workspace__code-editor .cm-content:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: -2px;
+}
+
+.workspace__button:disabled,
+.workspace__new-file button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.workspace__button--save {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: var(--bg-primary);
+    font-weight: 600;
+}
+
+.workspace__button--save:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.workspace__error {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background: color-mix(in srgb, var(--error-color) 14%, var(--bg-primary));
+    color: var(--error-color);
+    font-size: 12px;
+}
+
+.workspace__error button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.workspace__body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.workspace__sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    min-width: 190px;
+    border-right: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.workspace__new-file {
+    display: flex;
+    gap: 5px;
+    padding: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.workspace__new-file input {
+    min-width: 0;
+    flex: 1;
+    padding: 5px 7px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 12px;
+}
+
+.workspace__new-file button {
+    min-height: 28px;
+    padding: 0 8px;
+}
+
+.workspace__file-list {
+    flex: 1;
+    overflow: auto;
+    padding: 7px 0;
+}
+
+.workspace__directory,
+.workspace__file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 28px;
+    overflow: hidden;
+    padding-right: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.workspace__directory > span,
+.workspace__file > span:first-child {
+    flex: 0 0 12px;
+    color: var(--accent-color);
+    text-align: center;
+}
+
+.workspace__file {
+    cursor: pointer;
+}
+
+.workspace__file:hover {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.workspace__file--active {
+    background: var(--active-bg);
+    color: var(--text-primary);
+}
+
+.workspace__empty-files,
+.workspace__list-note {
+    padding: 12px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.workspace__editor-area {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.workspace__editor {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.workspace__tabs {
+    display: flex;
+    flex: 0 0 36px;
+    align-items: stretch;
+    overflow-x: auto;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.workspace__tab {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 7px;
+    min-width: 90px;
+    max-width: 220px;
+    overflow: hidden;
+    padding: 0 11px;
+    border: 0;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.workspace__tab:hover {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.workspace__tab--active {
+    border-bottom-color: var(--accent-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.workspace__tab-dirty {
+    color: var(--accent-color);
+    font-size: 9px;
+}
+
+.workspace__tab-close {
+    width: 34px;
+    min-width: 34px;
+    margin-left: auto;
+    border: 0;
+    border-left: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.workspace__tab-close:hover {
+    background: var(--hover-bg);
+}
+
+.workspace__editors {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+.workspace__editor-pane {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+}
+
+.workspace__editor-pane[hidden] {
+    display: none;
+}
+
+.workspace__code-editor,
+.workspace__code-editor .cm-editor {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.workspace__loading {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    right: 12px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.workspace__welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 100%;
+    padding: 24px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.workspace__welcome h1 {
+    color: var(--text-primary);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.workspace__welcome p {
+    max-width: 420px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.workspace__statusbar {
+    display: flex;
+    justify-content: space-between;
+    min-height: 24px;
+    padding: 4px 10px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+@media (max-width: 700px) {
+    .workspace__sidebar {
+        width: 190px;
+        min-width: 150px;
+    }
+
+    .workspace__toolbar {
+        gap: 8px;
+        padding: 0 8px;
+    }
+
+    .workspace__project-name {
+        min-width: 80px;
+    }
+
+    .workspace__active-file {
+        display: none;
+    }
+}

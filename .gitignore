@@ -1,0 +1,21 @@
+# Dependencies and generated output
+/node_modules/
+/dist/
+/dist-electron/
+/build/
+/coverage/
+/release/
+
+# Locally downloaded toolkits and SDKs (not application source)
+/Antigravity-x64/
+/LiteRT/
+/LiteRT-LM/
+/Sdk/
+/canary-studio/
+/gallery/
+/mediapipe/
+/mediapipe-samples/
+/mediapipe-samples-web/
+/ml-drift/
+/model-explorer/
+/chromeos_16805.36.0_reven_recovery_stable-channel_RevenMPKeys-v11.bin
