@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 
 import type { WorkspaceFileEntry, WorkspaceInfo } from '../../../shared/types/workspace';
+import type { InstalledPlugin } from '../../../shared/types/plugin';
 import { createRendererLogger } from '../../utils/logger';
 import { CodeEditor } from './CodeEditor';
+import { IdeAiPanel } from './IdeAiPanel';
 import { getCodeLanguage } from './language';
+import { PluginManagerPanel } from './PluginManagerPanel';
+import { WorkspaceToolsPanel } from './WorkspaceToolsPanel';
 import './workspace.css';
 
 const logger = createRendererLogger('[Workspace]');
@@ -17,7 +21,7 @@ interface WorkspaceTab {
 function getWorkspaceApi() {
     const api = window.electronAPI;
     if (!api) {
-        throw new Error('The coding workspace is available only in the desktop app.');
+        throw new Error('The coding workspace is available only in the browser app.');
     }
     return api;
 }
@@ -30,16 +34,72 @@ export function Workspace() {
     const [error, setError] = useState<string | null>(null);
     const [isCreatingFile, setIsCreatingFile] = useState(false);
     const [newFileName, setNewFileName] = useState('');
+    const [fileSearch, setFileSearch] = useState('');
+    const [collapsedDirectories, setCollapsedDirectories] = useState<Set<string>>(() => new Set());
+    const [showTools, setShowTools] = useState(false);
+    const [showPlugins, setShowPlugins] = useState(false);
+    const [showAiStudio, setShowAiStudio] = useState(false);
+    const [plugins, setPlugins] = useState<InstalledPlugin[]>([]);
+    const [activeThemeId, setActiveThemeId] = useState<string>('theme.default');
+    const [workspaceSession, setWorkspaceSession] = useState(0);
     const hasUserSelectedWorkspaceRef = useRef(false);
     const activeTab = openTabs.find((tab) => tab.entry.path === activeFile) ?? null;
     const isDirty = activeTab !== null && activeTab.content !== activeTab.savedContent;
     const hasUnsavedChanges = openTabs.some((tab) => tab.content !== tab.savedContent);
+    const workspaceEntries = workspace?.entries ?? [];
+    const searchQuery = fileSearch.trim().toLocaleLowerCase();
+    const matchesSearch = (entry: WorkspaceFileEntry) =>
+        entry.name.toLocaleLowerCase().includes(searchQuery) || entry.path.toLocaleLowerCase().includes(searchQuery);
+    const matchingFiles = new Set<string>();
+    const matchingDirectories = new Set<string>();
+    if (searchQuery) {
+        for (const entry of workspaceEntries) {
+            if (entry.kind !== 'file' || !matchesSearch(entry)) continue;
+
+            matchingFiles.add(entry.path);
+            let parentPath = entry.path;
+            while (parentPath.includes('/')) {
+                parentPath = parentPath.slice(0, parentPath.lastIndexOf('/'));
+                matchingDirectories.add(parentPath);
+            }
+        }
+    }
+    const visibleEntries = workspaceEntries.filter((entry) => {
+        if (
+            searchQuery &&
+            !(entry.kind === 'file' ? matchingFiles.has(entry.path) : matchingDirectories.has(entry.path))
+        ) {
+            return false;
+        }
+
+        let parentPath = entry.path;
+        while (parentPath.includes('/')) {
+            parentPath = parentPath.slice(0, parentPath.lastIndexOf('/'));
+            if (collapsedDirectories.has(parentPath)) return false;
+        }
+        return true;
+    });
 
     const refreshWorkspace = useCallback(async () => {
         const info = await getWorkspaceApi().getWorkspace();
         setWorkspace(info);
         return info;
     }, []);
+
+    const refreshPlugins = useCallback(async () => {
+        const api = window.electronAPI;
+        if (!api?.listPlugins) return;
+        try {
+            const list = await api.listPlugins();
+            setPlugins(list);
+        } catch (cause) {
+            logger.error('Failed to load plugins:', cause);
+        }
+    }, []);
+
+    useEffect(() => {
+        void refreshPlugins();
+    }, [refreshPlugins]);
 
     useEffect(() => {
         let isMounted = true;
@@ -76,8 +136,12 @@ export function Workspace() {
             const info = await getWorkspaceApi().openWorkspace();
             if (info) {
                 setWorkspace(info);
+                setWorkspaceSession((session) => session + 1);
                 setActiveFile(null);
                 setOpenTabs([]);
+                setCollapsedDirectories(new Set());
+                setFileSearch('');
+                setShowTools(false);
             }
         } catch (cause) {
             logger.error('Failed to open project folder:', cause);
@@ -100,7 +164,9 @@ export function Workspace() {
         try {
             const content = await getWorkspaceApi().readWorkspaceFile(entry.path);
             setOpenTabs((tabs) =>
-                tabs.some((tab) => tab.entry.path === entry.path) ? tabs : [...tabs, { entry, content, savedContent: content }],
+                tabs.some((tab) => tab.entry.path === entry.path)
+                    ? tabs
+                    : [...tabs, { entry, content, savedContent: content }]
             );
             setActiveFile(entry.path);
         } catch (cause) {
@@ -121,7 +187,7 @@ export function Workspace() {
         try {
             await getWorkspaceApi().saveWorkspaceFile(path, content);
             setOpenTabs((tabs) =>
-                tabs.map((tab) => (tab.entry.path === path ? { ...tab, savedContent: content } : tab)),
+                tabs.map((tab) => (tab.entry.path === path ? { ...tab, savedContent: content } : tab))
             );
         } catch (cause) {
             logger.error('Failed to save project file:', { path, error: cause });
@@ -155,6 +221,7 @@ export function Workspace() {
             setActiveFile(relativePath);
             setNewFileName('');
             setIsCreatingFile(false);
+            setFileSearch('');
         } catch (cause) {
             logger.error('Failed to create project file:', cause);
             setError(cause instanceof Error ? cause.message : 'Could not create this file.');
@@ -183,6 +250,45 @@ export function Workspace() {
     const lineCount = activeTab ? activeTab.content.split('\n').length : 0;
     const language = activeTab ? getCodeLanguage(activeTab.entry.path).label : null;
 
+    const enabledPlugins = plugins.filter((p) => p.enabled);
+    const pluginSnippets = enabledPlugins.flatMap((p) => p.manifest.contributes?.snippets ?? []);
+    const pluginThemes = enabledPlugins.flatMap((p) => p.manifest.contributes?.themes ?? []);
+    const pluginAiTools = enabledPlugins.flatMap((p) => p.manifest.contributes?.aiTools ?? []);
+    const pluginToolbarActions = enabledPlugins.flatMap((p) => p.manifest.contributes?.toolbarActions ?? []);
+    const activeTheme = pluginThemes.find((t) => t.id === activeThemeId);
+
+    const updateActiveTabContent = (nextContent: string) => {
+        if (!activeTab) return;
+        setOpenTabs((tabs) =>
+            tabs.map((tab) => (tab.entry.path === activeTab.entry.path ? { ...tab, content: nextContent } : tab))
+        );
+    };
+
+    const handleFormatDocument = () => {
+        if (!activeTab) return;
+        const ext = activeTab.entry.path.split('.').pop()?.toLowerCase();
+        if (ext === 'json') {
+            try {
+                const formatted = JSON.stringify(JSON.parse(activeTab.content), null, 2) + '\n';
+                updateActiveTabContent(formatted);
+                return;
+            } catch {
+                // Fall back to whitespace cleanup
+            }
+        }
+        const cleaned = activeTab.content
+            .split('\n')
+            .map((line) => line.replace(/\s+$/, ''))
+            .join('\n');
+        updateActiveTabContent(cleaned);
+    };
+
+    const handleInsertSnippet = (code: string) => {
+        if (!activeTab) return;
+        const separator = activeTab.content.endsWith('\n') || activeTab.content === '' ? '' : '\n';
+        updateActiveTabContent(`${activeTab.content}${separator}${code}`);
+    };
+
     return (
         <section className="workspace" aria-label="Coding workspace" data-testid="coding-workspace">
             <header className="workspace__toolbar">
@@ -210,6 +316,81 @@ export function Workspace() {
                     >
                         {workspace ? 'Open folder' : 'Choose project'}
                     </button>
+                    {workspace && (
+                        <button
+                            type="button"
+                            className="workspace__button workspace__button--secondary"
+                            onClick={() => setShowTools((visible) => !visible)}
+                            aria-expanded={showTools}
+                            aria-controls="workspace-tools-panel"
+                        >
+                            {showTools ? 'Hide tools' : 'Tools'}
+                        </button>
+                    )}
+                    {activeTab && pluginToolbarActions.map((action) => (
+                        <button
+                            key={action.id}
+                            type="button"
+                            className="workspace__button workspace__button--secondary"
+                            onClick={() => {
+                                if (action.commandId === 'formatter.formatDocument') {
+                                    handleFormatDocument();
+                                }
+                            }}
+                            title={action.label}
+                        >
+                            {action.icon ? `${action.icon} ${action.label}` : action.label}
+                        </button>
+                    ))}
+                    {activeTab && pluginSnippets.length > 0 && (
+                        <select
+                            className="workspace__button workspace__button--secondary"
+                            aria-label="Insert snippet"
+                            value=""
+                            onChange={(e) => {
+                                const snippet = pluginSnippets.find((s) => s.id === e.target.value);
+                                if (snippet) handleInsertSnippet(snippet.code);
+                            }}
+                        >
+                            <option value="" disabled>
+                                + Snippet
+                            </option>
+                            {pluginSnippets.map((s) => (
+                                <option key={s.id} value={s.id}>
+                                    {s.label}
+                                </option>
+                            ))}
+                        </select>
+                    )}
+                    {pluginThemes.length > 0 && (
+                        <select
+                            className="workspace__button workspace__button--secondary"
+                            aria-label="Studio theme"
+                            value={activeThemeId}
+                            onChange={(e) => setActiveThemeId(e.target.value)}
+                        >
+                            {pluginThemes.map((t) => (
+                                <option key={t.id} value={t.id}>
+                                    {t.name}
+                                </option>
+                            ))}
+                        </select>
+                    )}
+                    <button
+                        type="button"
+                        className="workspace__button workspace__button--secondary"
+                        onClick={() => setShowAiStudio((v) => !v)}
+                        aria-expanded={showAiStudio}
+                    >
+                        {showAiStudio ? 'Hide AI' : 'AI Studio'}
+                    </button>
+                    <button
+                        type="button"
+                        className="workspace__button workspace__button--secondary"
+                        onClick={() => setShowPlugins(true)}
+                    >
+                        Plugins ({enabledPlugins.length})
+                    </button>
                     <button
                         type="button"
                         className="workspace__button workspace__button--save"
@@ -234,6 +415,20 @@ export function Workspace() {
             <div className="workspace__body">
                 {workspace ? (
                     <aside className="workspace__sidebar" aria-label="Project files">
+                        <div className="workspace__explorer-heading">EXPLORER</div>
+                        <label className="workspace__file-search">
+                            <span className="sr-only">Filter files</span>
+                            <input
+                                type="search"
+                                aria-label="Filter files"
+                                placeholder="Filter files"
+                                value={fileSearch}
+                                onChange={(event) => {
+                                    setFileSearch(event.target.value);
+                                    if (event.target.value.trim()) setCollapsedDirectories(new Set());
+                                }}
+                            />
+                        </label>
                         {isCreatingFile && (
                             <form className="workspace__new-file" onSubmit={handleCreateFile}>
                                 <input
@@ -251,17 +446,30 @@ export function Workspace() {
                             </form>
                         )}
                         <div className="workspace__file-list" role="tree" aria-label="Files">
-                            {workspace.entries.map((entry) =>
+                            {visibleEntries.map((entry) =>
                                 entry.kind === 'directory' ? (
-                                    <div
+                                    <button
+                                        type="button"
                                         className="workspace__directory"
                                         key={entry.path}
                                         style={{ paddingInlineStart: `${12 + entry.depth * 14}px` }}
-                                        aria-hidden="true"
+                                        role="treeitem"
+                                        aria-level={entry.depth + 1}
+                                        aria-expanded={!collapsedDirectories.has(entry.path)}
+                                        onClick={() =>
+                                            setCollapsedDirectories((directories) => {
+                                                const next = new Set(directories);
+                                                if (next.has(entry.path)) next.delete(entry.path);
+                                                else next.add(entry.path);
+                                                return next;
+                                            })
+                                        }
                                     >
-                                        <span>▸</span>
+                                        <span aria-hidden="true">
+                                            {collapsedDirectories.has(entry.path) ? '▸' : '⌄'}
+                                        </span>
                                         {entry.name}
-                                    </div>
+                                    </button>
                                 ) : (
                                     <button
                                         type="button"
@@ -279,8 +487,12 @@ export function Workspace() {
                                     </button>
                                 )
                             )}
-                            {workspace.entries.length === 0 && (
-                                <p className="workspace__empty-files">This project does not contain any files yet.</p>
+                            {visibleEntries.length === 0 && (
+                                <p className="workspace__empty-files">
+                                    {fileSearch
+                                        ? 'No files match this filter.'
+                                        : 'This project does not contain any files yet.'}
+                                </p>
                             )}
                             {workspace.truncated && (
                                 <p className="workspace__list-note">
@@ -310,7 +522,11 @@ export function Workspace() {
                                             onClick={() => setActiveFile(tab.entry.path)}
                                         >
                                             <span>{tab.entry.name}</span>
-                                            {tabIsDirty && <span className="workspace__tab-dirty" aria-hidden="true">●</span>}
+                                            {tabIsDirty && (
+                                                <span className="workspace__tab-dirty" aria-hidden="true">
+                                                    ●
+                                                </span>
+                                            )}
                                         </button>
                                     );
                                 })}
@@ -353,7 +569,7 @@ export function Workspace() {
                                 </>
                             ) : (
                                 <>
-                                    <h1>Code in Gemini Desktop</h1>
+                                    <h1>Code in Ruang</h1>
                                     <p>Choose a local project folder to browse and edit its text files.</p>
                                     <button
                                         type="button"
@@ -367,10 +583,45 @@ export function Workspace() {
                             )}
                         </div>
                     )}
+                    {workspace && (
+                        <div id="workspace-tools-panel">
+                            <WorkspaceToolsPanel key={workspaceSession} workspace={workspace} hidden={!showTools} />
+                        </div>
+                    )}
                 </div>
+                {showAiStudio && (
+                    <IdeAiPanel
+                        activeFilePath={activeTab?.entry.path ?? null}
+                        activeFileContent={activeTab?.content ?? ''}
+                        activeLanguage={language ?? 'text'}
+                        aiTools={pluginAiTools}
+                        onClose={() => setShowAiStudio(false)}
+                    />
+                )}
             </div>
 
-            <footer className="workspace__statusbar">
+            {showPlugins && (
+                <PluginManagerPanel
+                    plugins={plugins}
+                    onRefresh={refreshPlugins}
+                    onClose={() => setShowPlugins(false)}
+                    onSelectTheme={setActiveThemeId}
+                    activeThemeId={activeThemeId}
+                />
+            )}
+
+            <footer
+                className="workspace__statusbar"
+                style={
+                    activeTheme
+                        ? {
+                              borderTopColor: activeTheme.accent,
+                              backgroundColor: activeTheme.background,
+                              color: activeTheme.foreground,
+                          }
+                        : undefined
+                }
+            >
                 <span>{activeTab ? (isDirty ? 'Unsaved changes' : 'Saved') : 'Ready'}</span>
                 <span>{activeTab ? `${language} · ${lineCount} lines` : 'Text files up to 1 MB'}</span>
             </footer>

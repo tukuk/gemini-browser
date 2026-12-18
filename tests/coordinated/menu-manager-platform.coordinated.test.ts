@@ -41,7 +41,7 @@ describe('MenuManager Platform Integration', () => {
             menuManager = new MenuManager(windowManager);
         });
 
-        it('should create menu with Gemini Desktop app menu first on macOS', () => {
+        it('should create menu with Ruang app menu first on macOS', () => {
             menuManager.buildMenu();
 
             expect(Menu.buildFromTemplate).toHaveBeenCalled();
@@ -54,7 +54,7 @@ describe('MenuManager Platform Integration', () => {
 
             const firstMenu = template[0];
             expect(firstMenu).toBeDefined();
-            expect(firstMenu.label).toBe('Gemini Desktop');
+            expect(firstMenu.label).toBe('Ruang');
         });
 
         it('should include Edit menu with clipboard roles on macOS', () => {
@@ -66,7 +66,9 @@ describe('MenuManager Platform Integration', () => {
 
             const submenu = editMenu?.submenu ?? [];
             const roles = submenu.filter((item: any) => item.role).map((item: any) => item.role);
-            expect(roles).toEqual(expect.arrayContaining(['undo', 'redo', 'cut', 'copy', 'paste', 'delete', 'selectAll']));
+            expect(roles).toEqual(
+                expect.arrayContaining(['undo', 'redo', 'cut', 'copy', 'paste', 'delete', 'selectAll'])
+            );
         });
 
         it('should include About and Settings in app menu on macOS', () => {
@@ -147,7 +149,9 @@ describe('MenuManager Platform Integration', () => {
 
             const submenu = editMenu?.submenu ?? [];
             const roles = submenu.filter((item: any) => item.role).map((item: any) => item.role);
-            expect(roles).toEqual(expect.arrayContaining(['undo', 'redo', 'cut', 'copy', 'paste', 'delete', 'selectAll']));
+            expect(roles).toEqual(
+                expect.arrayContaining(['undo', 'redo', 'cut', 'copy', 'paste', 'delete', 'selectAll'])
+            );
         });
     });
 
@@ -193,7 +197,9 @@ describe('MenuManager Platform Integration', () => {
 
             const submenu = editMenu?.submenu ?? [];
             const roles = submenu.filter((item: any) => item.role).map((item: any) => item.role);
-            expect(roles).toEqual(expect.arrayContaining(['undo', 'redo', 'cut', 'copy', 'paste', 'delete', 'selectAll']));
+            expect(roles).toEqual(
+                expect.arrayContaining(['undo', 'redo', 'cut', 'copy', 'paste', 'delete', 'selectAll'])
+            );
         });
     });
 

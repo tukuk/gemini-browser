@@ -56,13 +56,13 @@ describe('Platform Status Types', () => {
         it('should accept a valid WaylandStatus object with all required fields', () => {
             const status: WaylandStatus = {
                 isWayland: true,
-                desktopEnvironment: 'kde',
+                browserEnvironment: 'kde',
                 deVersion: '5.27',
                 portalAvailable: true,
                 portalMethod: 'chromium-flag',
             };
             expect(status.isWayland).toBe(true);
-            expect(status.desktopEnvironment).toBe('kde');
+            expect(status.browserEnvironment).toBe('kde');
             expect(status.deVersion).toBe('5.27');
             expect(status.portalAvailable).toBe(true);
             expect(status.portalMethod).toBe('chromium-flag');
@@ -71,13 +71,13 @@ describe('Platform Status Types', () => {
         it('should accept WaylandStatus with isWayland false and unknown DE', () => {
             const status: WaylandStatus = {
                 isWayland: false,
-                desktopEnvironment: 'unknown',
+                browserEnvironment: 'unknown',
                 deVersion: null,
                 portalAvailable: false,
                 portalMethod: 'none',
             };
             expect(status.isWayland).toBe(false);
-            expect(status.desktopEnvironment).toBe('unknown');
+            expect(status.browserEnvironment).toBe('unknown');
             expect(status.deVersion).toBeNull();
             expect(status.portalAvailable).toBe(false);
             expect(status.portalMethod).toBe('none');
@@ -86,7 +86,7 @@ describe('Platform Status Types', () => {
         it('should accept null deVersion', () => {
             const status: WaylandStatus = {
                 isWayland: true,
-                desktopEnvironment: 'kde',
+                browserEnvironment: 'kde',
                 deVersion: null,
                 portalAvailable: false,
                 portalMethod: 'none',
@@ -97,13 +97,13 @@ describe('Platform Status Types', () => {
         it('should have exactly the expected keys', () => {
             const status: WaylandStatus = {
                 isWayland: true,
-                desktopEnvironment: 'kde',
+                browserEnvironment: 'kde',
                 deVersion: '6.0',
                 portalAvailable: true,
                 portalMethod: 'chromium-flag',
             };
             const keys = Object.keys(status).sort();
-            expect(keys).toEqual(['deVersion', 'desktopEnvironment', 'isWayland', 'portalAvailable', 'portalMethod']);
+            expect(keys).toEqual(['browserEnvironment', 'deVersion', 'isWayland', 'portalAvailable', 'portalMethod']);
         });
     });
 
@@ -157,7 +157,7 @@ describe('Platform Status Types', () => {
             const status: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27',
                     portalAvailable: true,
                     portalMethod: 'chromium-flag',
@@ -177,7 +177,7 @@ describe('Platform Status Types', () => {
             const status: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: false,
-                    desktopEnvironment: 'unknown',
+                    browserEnvironment: 'unknown',
                     deVersion: null,
                     portalAvailable: false,
                     portalMethod: 'none',
@@ -193,7 +193,7 @@ describe('Platform Status Types', () => {
             const status: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '6.0',
                     portalAvailable: true,
                     portalMethod: 'dbus-fallback',
@@ -216,7 +216,7 @@ describe('Platform Status Types', () => {
             const status: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: null,
                     portalAvailable: false,
                     portalMethod: 'none',
@@ -225,7 +225,7 @@ describe('Platform Status Types', () => {
                 globalHotkeysEnabled: false,
             };
             expect(status.waylandStatus).toHaveProperty('isWayland');
-            expect(status.waylandStatus).toHaveProperty('desktopEnvironment');
+            expect(status.waylandStatus).toHaveProperty('browserEnvironment');
             expect(status.waylandStatus).toHaveProperty('deVersion');
             expect(status.waylandStatus).toHaveProperty('portalAvailable');
             expect(status.waylandStatus).toHaveProperty('portalMethod');

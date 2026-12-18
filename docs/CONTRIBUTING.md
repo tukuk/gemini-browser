@@ -1,6 +1,6 @@
-# Contributing to Gemini Desktop
+# Contributing to Ruang
 
-First off, thank you for considering contributing to Gemini Desktop! 🎉 This guide walks you through setup, testing, code style, and the contribution workflow.
+First off, thank you for considering contributing to Ruang! 🎉 This guide walks you through setup, testing, code style, and the contribution workflow.
 
 > **Quick summary:** Use **Node.js 20+**, install dependencies with `npm install`, run the app with `npm run electron:dev`, and run the relevant tests before opening a PR.
 
@@ -36,9 +36,9 @@ We follow a simple code of conduct: **be kind, be respectful, be helpful**. If y
 ### Getting Started
 
 ```bash
-# Fork the repository on GitHub, then clone your fork
-git clone https://github.com/<your-username>/gemini-desktop.git
-cd gemini-desktop
+# Clone the project
+git clone https://github.com/tukuk/gemini-browser.git
+cd gemini-browser
 
 # Install dependencies
 npm install
@@ -260,7 +260,7 @@ Common prefixes: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
 
 ## Reporting Bugs
 
-Open a new issue here: https://github.com/bwendell/gemini-desktop/issues/new
+Open a new issue here: https://github.com/tukuk/gemini-browser/issues/new
 
 Please include:
 
@@ -273,11 +273,11 @@ Please include:
 - Terminal output if the app crashes on launch
 - Workarounds you already tried
 
-Example of a great report: Issue [#158](https://github.com/bwendell/gemini-desktop/issues/158).
+Example of a great report: Issue [#158](https://github.com/bwendell/gemini-browser/issues/158).
 
 ## Requesting Features
 
-Open a new issue here: https://github.com/bwendell/gemini-desktop/issues/new
+Open a new issue here: https://github.com/tukuk/gemini-browser/issues/new
 
 Please describe:
 

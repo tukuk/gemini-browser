@@ -1,4 +1,5 @@
 import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { EventEmitter } from 'node:events';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -9,7 +10,7 @@ import { createMockLogger, createMockStore } from '../../../helpers/mocks';
 
 type InvokeHandler = (event: unknown, ...args: unknown[]) => unknown;
 
-const { mockIpcMain, mockDialog } = vi.hoisted(() => {
+const { mockIpcMain, mockDialog, mockSpawn, mockExecFile } = vi.hoisted(() => {
     const mockIpcMain = {
         handle: vi.fn((channel: string, listener: InvokeHandler) => mockIpcMain._handlers.set(channel, listener)),
         removeHandler: vi.fn(),
@@ -19,8 +20,10 @@ const { mockIpcMain, mockDialog } = vi.hoisted(() => {
     const mockDialog = {
         showOpenDialog: vi.fn(),
     };
+    const mockSpawn = vi.fn();
+    const mockExecFile = vi.fn();
 
-    return { mockIpcMain, mockDialog };
+    return { mockIpcMain, mockDialog, mockSpawn, mockExecFile };
 });
 
 vi.mock('electron', () => ({
@@ -28,13 +31,44 @@ vi.mock('electron', () => ({
     dialog: mockDialog,
 }));
 
+vi.mock('node:child_process', () => ({
+    spawn: mockSpawn,
+    execFile: mockExecFile,
+}));
+
+function createMockChild() {
+    const child = new EventEmitter() as EventEmitter & {
+        pid: number | undefined;
+        stdin: { destroyed: boolean; write: ReturnType<typeof vi.fn> };
+        stdout: EventEmitter;
+        stderr: EventEmitter;
+        kill: ReturnType<typeof vi.fn>;
+    };
+    child.pid = undefined;
+    child.stdin = { destroyed: false, write: vi.fn().mockReturnValue(true) };
+    child.stdout = new EventEmitter();
+    child.stderr = new EventEmitter();
+    child.kill = vi.fn().mockReturnValue(true);
+    return child;
+}
+
+const testRunId = '123e4567-e89b-12d3-a456-426614174000';
+
 describe('WorkspaceIpcHandler', () => {
     let handler: WorkspaceIpcHandler;
     let projectRoot: string;
     let testRoot: string;
-    let sender: { id: number; mainFrame: object; once: ReturnType<typeof vi.fn> };
+    let sender: {
+        id: number;
+        mainFrame: object;
+        once: ReturnType<typeof vi.fn>;
+        send: ReturnType<typeof vi.fn>;
+        isDestroyed: ReturnType<typeof vi.fn>;
+        toggleDevTools: ReturnType<typeof vi.fn>;
+    };
     let mainWindow: { webContents: unknown; isDestroyed: ReturnType<typeof vi.fn> };
     let event: { sender: typeof sender; senderFrame: object };
+    let child: ReturnType<typeof createMockChild>;
 
     const invoke = async (channel: string, ipcEvent: unknown = event, ...args: unknown[]) => {
         const listener = mockIpcMain._handlers.get(channel);
@@ -51,8 +85,21 @@ describe('WorkspaceIpcHandler', () => {
         await writeFile(path.join(projectRoot, 'src', 'index.ts'), 'export const value = 1;');
         await mkdir(path.join(projectRoot, 'node_modules'), { recursive: true });
         await writeFile(path.join(projectRoot, 'node_modules', 'ignored.js'), 'ignored');
+        await writeFile(
+            path.join(projectRoot, 'package.json'),
+            JSON.stringify({
+                scripts: { dev: 'vite', build: 'tsc', debug: 'node --inspect app.js', 'bad;name': 'echo' },
+            })
+        );
 
-        sender = { id: 21, mainFrame: {}, once: vi.fn() };
+        sender = {
+            id: 21,
+            mainFrame: {},
+            once: vi.fn(),
+            send: vi.fn(),
+            isDestroyed: vi.fn().mockReturnValue(false),
+            toggleDevTools: vi.fn(),
+        };
         mainWindow = { webContents: sender, isDestroyed: vi.fn().mockReturnValue(false) };
         event = { sender, senderFrame: sender.mainFrame };
         const dependencies = {
@@ -66,6 +113,8 @@ describe('WorkspaceIpcHandler', () => {
         handler = new WorkspaceIpcHandler(dependencies);
         handler.register();
         vi.mocked(mockDialog.showOpenDialog).mockResolvedValue({ canceled: false, filePaths: [projectRoot] });
+        child = createMockChild();
+        mockSpawn.mockReturnValue(child);
     });
 
     afterEach(async () => {
@@ -80,6 +129,13 @@ describe('WorkspaceIpcHandler', () => {
             IPC_CHANNELS.WORKSPACE_READ_FILE,
             IPC_CHANNELS.WORKSPACE_SAVE_FILE,
             IPC_CHANNELS.WORKSPACE_CREATE_FILE,
+            IPC_CHANNELS.WORKSPACE_GET_SCRIPTS,
+            IPC_CHANNELS.WORKSPACE_RUN_SCRIPT,
+            IPC_CHANNELS.WORKSPACE_OPEN_TERMINAL,
+            IPC_CHANNELS.WORKSPACE_WRITE_TERMINAL,
+            IPC_CHANNELS.WORKSPACE_TOGGLE_DEVTOOLS,
+            IPC_CHANNELS.WORKSPACE_STOP_SCRIPT,
+            IPC_CHANNELS.WORKSPACE_PREPARE_PREVIEW,
         ]);
     });
 
@@ -173,5 +229,136 @@ describe('WorkspaceIpcHandler', () => {
         vi.mocked(mockDialog.showOpenDialog).mockResolvedValue({ canceled: true, filePaths: [] });
 
         await expect(invoke(IPC_CHANNELS.WORKSPACE_OPEN)).resolves.toBeNull();
+    });
+
+    it('lists only valid scripts from the selected project manifest', async () => {
+        await invoke(IPC_CHANNELS.WORKSPACE_OPEN);
+
+        await expect(invoke(IPC_CHANNELS.WORKSPACE_GET_SCRIPTS)).resolves.toEqual(['build', 'debug', 'dev']);
+    });
+
+    it('runs a declared project script from the selected root and streams output to its sender', async () => {
+        await invoke(IPC_CHANNELS.WORKSPACE_OPEN);
+        await invoke(IPC_CHANNELS.WORKSPACE_RUN_SCRIPT, event, 'dev', testRunId);
+
+        expect(mockSpawn).toHaveBeenCalledWith(
+            'npm',
+            ['run', 'dev'],
+            expect.objectContaining({ cwd: projectRoot, detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+        );
+
+        child.stdout.emit('data', Buffer.from('dev server ready\n'));
+        child.stderr.emit('data', Buffer.from('warning\n'));
+        expect(sender.send).toHaveBeenNthCalledWith(1, IPC_CHANNELS.WORKSPACE_TASK_EVENT, {
+            runId: testRunId,
+            type: 'output',
+            stream: 'stdout',
+            text: 'dev server ready\n',
+        });
+        expect(sender.send).toHaveBeenNthCalledWith(2, IPC_CHANNELS.WORKSPACE_TASK_EVENT, {
+            runId: testRunId,
+            type: 'output',
+            stream: 'stderr',
+            text: 'warning\n',
+        });
+
+        child.emit('close', 0, null);
+        expect(sender.send).toHaveBeenLastCalledWith(IPC_CHANNELS.WORKSPACE_TASK_EVENT, {
+            runId: testRunId,
+            type: 'exit',
+            exitCode: 0,
+            signal: null,
+        });
+    });
+
+    it('rejects undeclared or malformed scripts before spawning a process', async () => {
+        await invoke(IPC_CHANNELS.WORKSPACE_OPEN);
+
+        await expect(invoke(IPC_CHANNELS.WORKSPACE_RUN_SCRIPT, event, 'install', testRunId)).rejects.toThrow(
+            'That script is not listed'
+        );
+        await expect(invoke(IPC_CHANNELS.WORKSPACE_RUN_SCRIPT, event, 'dev;whoami', testRunId)).rejects.toThrow(
+            'Choose a valid project script'
+        );
+        expect(mockSpawn).not.toHaveBeenCalled();
+    });
+
+    it('opens a shell in the selected folder and accepts only single-line terminal input', async () => {
+        await invoke(IPC_CHANNELS.WORKSPACE_OPEN);
+        await invoke(IPC_CHANNELS.WORKSPACE_OPEN_TERMINAL, event, testRunId);
+
+        expect(mockSpawn).toHaveBeenCalledWith(
+            expect.any(String),
+            expect.any(Array),
+            expect.objectContaining({ cwd: projectRoot, stdio: ['pipe', 'pipe', 'pipe'] })
+        );
+        await invoke(IPC_CHANNELS.WORKSPACE_WRITE_TERMINAL, event, testRunId, 'pwd');
+        expect(child.stdin.write).toHaveBeenCalledWith('pwd\n');
+
+        await expect(invoke(IPC_CHANNELS.WORKSPACE_WRITE_TERMINAL, event, testRunId, 'pwd\nwhoami')).rejects.toThrow(
+            'Terminal input must be a single line'
+        );
+        child.stdout.emit('data', Buffer.from('/project\n'));
+        expect(sender.send).toHaveBeenCalledWith(IPC_CHANNELS.WORKSPACE_TASK_EVENT, {
+            runId: testRunId,
+            type: 'output',
+            stream: 'stdout',
+            text: '/project\n',
+        });
+    });
+
+    it('toggles DevTools only after the workspace main-window check succeeds', async () => {
+        await invoke(IPC_CHANNELS.WORKSPACE_OPEN);
+
+        await expect(invoke(IPC_CHANNELS.WORKSPACE_TOGGLE_DEVTOOLS)).resolves.toBeUndefined();
+        expect(sender.toggleDevTools).toHaveBeenCalledOnce();
+    });
+
+    it('stops only the matching active task and prevents concurrent script runs', async () => {
+        await invoke(IPC_CHANNELS.WORKSPACE_OPEN);
+        await invoke(IPC_CHANNELS.WORKSPACE_RUN_SCRIPT, event, 'dev', testRunId);
+
+        await expect(
+            invoke(IPC_CHANNELS.WORKSPACE_RUN_SCRIPT, event, 'build', '223e4567-e89b-12d3-a456-426614174000')
+        ).rejects.toThrow('Stop the running project script');
+        await expect(
+            invoke(IPC_CHANNELS.WORKSPACE_STOP_SCRIPT, event, '223e4567-e89b-12d3-a456-426614174000')
+        ).resolves.toBe(false);
+        child.pid = 43210;
+        const processKill =
+            process.platform === 'win32'
+                ? null
+                : vi.spyOn(process, 'kill').mockImplementation(() => {
+                      throw new Error('Simulate an exited process group without signalling the host.');
+                  });
+        await expect(invoke(IPC_CHANNELS.WORKSPACE_STOP_SCRIPT, event, testRunId)).resolves.toBe(true);
+
+        if (process.platform === 'win32') {
+            expect(mockExecFile).toHaveBeenCalledWith('taskkill', ['/pid', '43210', '/T', '/F'], expect.any(Function));
+        } else {
+            expect(processKill).toHaveBeenCalledWith(-43210, 'SIGTERM');
+            expect(child.kill).toHaveBeenCalledWith('SIGTERM');
+            processKill?.mockRestore();
+        }
+    });
+
+    it('accepts loopback preview URLs and rejects external or unsafe URLs', async () => {
+        await invoke(IPC_CHANNELS.WORKSPACE_OPEN);
+
+        await expect(invoke(IPC_CHANNELS.WORKSPACE_PREPARE_PREVIEW, event, 'http://localhost:5173/')).resolves.toBe(
+            'http://localhost:5173/'
+        );
+        await expect(invoke(IPC_CHANNELS.WORKSPACE_PREPARE_PREVIEW, event, 'http://127.0.0.1:8080')).resolves.toBe(
+            'http://127.0.0.1:8080/'
+        );
+        await expect(invoke(IPC_CHANNELS.WORKSPACE_PREPARE_PREVIEW, event, 'https://localhost:5173')).rejects.toThrow(
+            'Preview is limited to HTTP servers on localhost'
+        );
+        await expect(invoke(IPC_CHANNELS.WORKSPACE_PREPARE_PREVIEW, event, 'http://example.com:5173')).rejects.toThrow(
+            'Preview is limited to HTTP servers on localhost'
+        );
+        await expect(
+            invoke(IPC_CHANNELS.WORKSPACE_PREPARE_PREVIEW, event, 'http://user@localhost:5173')
+        ).rejects.toThrow('Preview is limited to HTTP servers on localhost');
     });
 });

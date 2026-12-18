@@ -1,7 +1,7 @@
 import { Menu, MenuItemConstructorOptions, app, shell, MenuItem } from 'electron';
 import WindowManager from './windowManager';
 import type HotkeyManager from './hotkeyManager';
-import { GOOGLE_SIGNIN_URL, GITHUB_ISSUES_URL } from '../utils/constants';
+import { APP_NAME, GOOGLE_SIGNIN_URL, GITHUB_ISSUES_URL } from '../utils/constants';
 import { isApplicationHotkey, type HotkeyId } from '../types';
 import type { PlatformAdapter } from '../platform/PlatformAdapter';
 import { getPlatformAdapter } from '../platform/platformAdapterFactory';
@@ -248,10 +248,10 @@ export default class MenuManager {
 
     private buildAppMenu(): MenuItemConstructorOptions {
         return {
-            label: 'Gemini Desktop',
+            label: APP_NAME,
             submenu: [
                 {
-                    label: 'About Gemini Desktop',
+                    label: `About ${APP_NAME}`,
                     id: 'menu-app-about',
                     click: () => this.windowManager.createOptionsWindow('about'),
                 },
@@ -404,7 +404,7 @@ export default class MenuManager {
             label: 'Help',
             submenu: [
                 {
-                    label: 'About Gemini Desktop',
+                    label: `About ${APP_NAME}`,
                     id: 'menu-help-about',
                     click: () => this.windowManager.createOptionsWindow('about'),
                 },

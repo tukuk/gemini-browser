@@ -63,11 +63,11 @@ describe('MainWindow', () => {
             expect(win.loadURL).not.toHaveBeenCalled();
         });
 
-        it('loads dev server URL when in dev mode', () => {
+        it('loads the dev server without opening Developer Tools automatically', () => {
             const devWindow = new MainWindow(true);
             const win = devWindow.create();
             expect(win.loadURL).toHaveBeenCalledWith('http://localhost:1420');
-            expect(win.webContents.openDevTools).toHaveBeenCalled();
+            expect(win.webContents.openDevTools).not.toHaveBeenCalled();
         });
 
         it('shows window when ready-to-show is emitted', () => {
@@ -198,7 +198,7 @@ describe('MainWindow', () => {
 
             expect(webFrameMain.fromId).toHaveBeenCalledWith(12, 34);
             const injectedScript = frame.executeJavaScript.mock.calls[0]?.[0] as string;
-            expect(injectedScript).toContain('gemini-desktop-project-tools');
+            expect(injectedScript).toContain('ruang-project-tools');
             for (const project of PROJECT_TOOL_LINKS) {
                 expect(injectedScript).toContain(project.label);
                 expect(injectedScript).toContain(project.url);

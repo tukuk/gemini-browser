@@ -22,8 +22,8 @@ declare module 'dbus-next' {
     export interface MessageBus {
         /**
          * Get a proxy object for a remote D-Bus service.
-         * @param busName - The bus name (e.g., 'org.freedesktop.portal.Desktop')
-         * @param objectPath - The object path (e.g., '/org/freedesktop/portal/desktop')
+         * @param busName - The bus name (e.g., 'org.freebrowser.portal.Desktop')
+         * @param objectPath - The object path (e.g., '/org/freebrowser/portal/browser')
          */
         getProxyObject(busName: string, objectPath: string): Promise<ProxyObject>;
 
@@ -39,7 +39,7 @@ declare module 'dbus-next' {
     export interface ProxyObject {
         /**
          * Get an interface from the proxy object.
-         * @param interfaceName - The interface name (e.g., 'org.freedesktop.portal.GlobalShortcuts')
+         * @param interfaceName - The interface name (e.g., 'org.freebrowser.portal.GlobalShortcuts')
          */
         getInterface(interfaceName: string): ClientInterface;
     }

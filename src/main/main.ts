@@ -21,6 +21,7 @@ import * as path from 'path';
 import { setupHeaderStripping, setupWebviewSecurity, setupMediaPermissions } from './utils/security';
 import { getDistHtmlPath } from './utils/paths';
 import { getPlatformAdapter } from './platform/platformAdapterFactory';
+import { APP_NAME } from '../shared/constants/app';
 
 import { createLogger } from './utils/logger';
 
@@ -41,6 +42,14 @@ logger.debug('===================================');
 const platformAdapter = getPlatformAdapter();
 platformAdapter.applyAppConfiguration(app, logger);
 platformAdapter.applyAppUserModelId(app);
+const defaultUserDataPath = app.getPath('userData');
+const previousLinuxUserDataPath = path.join(app.getPath('appData'), 'gemini-desktop');
+const userDataPath =
+    process.platform === 'linux' && fs.existsSync(previousLinuxUserDataPath)
+        ? previousLinuxUserDataPath
+        : defaultUserDataPath;
+app.setName(APP_NAME);
+app.setPath('userData', userDataPath);
 
 /**
  * Initialize crash reporter EARLY (before app ready).
@@ -52,7 +61,7 @@ app.setPath('crashDumps', crashDumpsPath);
 const crashReportUrl = process.env.CRASH_REPORT_URL || '';
 
 crashReporter.start({
-    productName: 'Gemini Desktop',
+    productName: APP_NAME,
     submitURL: crashReportUrl,
     uploadToServer: !!crashReportUrl,
     ignoreSystemCrashHandler: true,

@@ -34,22 +34,22 @@ export class LinuxWaylandAdapter implements PlatformAdapter {
     /**
      * Apply Linux-specific app configuration at startup.
      *
-     * Sets app name, WM_CLASS, desktop name for portal integration,
+     * Sets app name, WM_CLASS, browser name for portal integration,
      * and logs Wayland detection status with portal availability.
      */
     applyAppConfiguration(app: Electron.App, logger: Logger): void {
         // Set internal app name to match the executable/id for better WM_CLASS matching
-        app.setName('gemini-desktop');
+        app.setName('gemini-browser');
 
         // Set the Wayland app_id / X11 WM_CLASS so KDE and other DEs identify the app
         // correctly in portal dialogs and task managers (instead of "org.chromium.Chromium")
-        app.commandLine.appendSwitch('class', 'gemini-desktop');
+        app.commandLine.appendSwitch('class', 'ruang-browser');
 
-        // Set desktop name for portal integration
+        // Set browser name for portal integration
         try {
-            const desktopNameCapableApp = app as DesktopNameCapableApp;
-            if (typeof desktopNameCapableApp.setDesktopName === 'function') {
-                desktopNameCapableApp.setDesktopName('gemini-desktop');
+            const browserNameCapableApp = app as DesktopNameCapableApp;
+            if (typeof browserNameCapableApp.setDesktopName === 'function') {
+                browserNameCapableApp.setDesktopName('ruang-browser');
             }
         } catch (e) {
             logger.error('Error calling setDesktopName:', e);
@@ -65,11 +65,11 @@ export class LinuxWaylandAdapter implements PlatformAdapter {
             // and interferes with our direct D-Bus portal session. We handle global shortcuts
             // entirely via dbus-next in hotkeyManager._registerViaDBusDirect().
             logger.log(
-                `Wayland detected on ${waylandStatus.desktopEnvironment}, attempting portal registration for global shortcuts`
+                `Wayland detected on ${waylandStatus.browserEnvironment}, attempting portal registration for global shortcuts`
             );
         } else if (waylandStatus.isWayland) {
             logger.warn(
-                `Portal registration not available on ${waylandStatus.desktopEnvironment} — unsupported desktop environment or no session bus`
+                `Portal registration not available on ${waylandStatus.browserEnvironment} — unsupported browser environment or no session bus`
             );
         }
     }
@@ -157,7 +157,7 @@ export class LinuxWaylandAdapter implements PlatformAdapter {
     // ----- Window methods -----
 
     getMainWindowPlatformConfig(): MainWindowPlatformConfig {
-        return { wmClass: 'gemini-desktop' };
+        return { wmClass: 'ruang-browser' };
     }
 
     hideToTray(window: Electron.BrowserWindow): void {

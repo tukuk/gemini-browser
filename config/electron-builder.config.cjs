@@ -33,8 +33,8 @@ function getWindowsBinaryExclusions() {
 const windowsBinaryExclusions = getWindowsBinaryExclusions();
 
 module.exports = {
-    appId: 'com.benwendell.gemini-desktop',
-    productName: 'Gemini Desktop',
+    appId: 'com.ruang.browser',
+    productName: 'Ruang',
     // Windows builds do not need native module rebuild for this app.
     // Rebuild can fail on Linux-only transitive deps (e.g. dbus-next/usocket).
     npmRebuild: !isWindowsBuild,
@@ -71,8 +71,8 @@ module.exports = {
     ],
     win: {
         target: 'nsis',
-        icon: 'build/icon.png',
-        artifactName: 'Gemini-Desktop-${version}-${arch}.${ext}',
+        icon: 'build/icon.ico',
+        artifactName: 'Ruang-${version}-${arch}.${ext}',
         ...(process.env.AZURE_SIGN_ENDPOINT &&
         process.env.AZURE_CODE_SIGNING_ACCOUNT_NAME &&
         process.env.AZURE_CERT_PROFILE_NAME &&
@@ -94,15 +94,15 @@ module.exports = {
         createDesktopShortcut: true,
         createStartMenuShortcut: true,
         perMachine: false,
-        artifactName: 'Gemini-Desktop-${version}-${arch}-installer.${ext}',
+        artifactName: 'Ruang-${version}-${arch}-installer.${ext}',
     },
     mac: {
         target: ['dmg', 'zip'],
         icon: 'build/icon.png',
         identity: null,
-        artifactName: 'Gemini-Desktop-${version}-${arch}.${ext}',
+        artifactName: 'Ruang-${version}-${arch}.${ext}',
         extendInfo: {
-            NSMicrophoneUsageDescription: 'Gemini Desktop needs microphone access for voice input features.',
+            NSMicrophoneUsageDescription: 'Ruang needs microphone access for voice input features.',
         },
         entitlements: 'build/entitlements.mac.plist',
         entitlementsInherit: 'build/entitlements.mac.plist',
@@ -132,8 +132,8 @@ module.exports = {
         ],
         icon: 'build/icon.png',
         category: 'Utility',
-        artifactName: 'Gemini-Desktop-${version}-${arch}.${ext}',
-        executableName: 'gemini-desktop',
+        artifactName: 'Ruang-${version}-${arch}.${ext}',
+        executableName: 'ruang-browser',
     },
     deb: {
         depends: ['libnotify4', 'libxtst6', 'libnss3', 'libasound2'],
@@ -144,6 +144,8 @@ module.exports = {
     },
     publish: {
         provider: 'github',
+        owner: 'tukuk',
+        repo: 'gemini-browser',
         releaseType: 'release',
         timeout: 600000,
     },

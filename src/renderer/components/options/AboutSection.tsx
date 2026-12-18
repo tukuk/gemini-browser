@@ -8,6 +8,7 @@
  */
 
 import { memo } from 'react';
+import { APP_NAME } from '../../../shared/constants/app';
 import './about-section.css';
 import {
     GITHUB_LICENSE_URL,
@@ -37,7 +38,7 @@ export const AboutSection = memo(function AboutSection() {
         <div className="about-section" data-testid="about-section">
             {/* App Title and Version */}
             <div className="about-header">
-                <h1 className="about-title">Gemini Desktop</h1>
+                <h1 className="about-title">{APP_NAME}</h1>
                 <span className="about-version" data-testid="about-version">
                     Version {APP_VERSION}
                 </span>
@@ -46,9 +47,9 @@ export const AboutSection = memo(function AboutSection() {
             {/* Legal Disclaimer */}
             <div className="about-disclaimer" data-testid="about-disclaimer">
                 <p className="about-disclaimer-text">
-                    This application is an <strong>unofficial</strong> open-source project. It is <strong>NOT</strong>{' '}
-                    affiliated with, endorsed by, maintained by, or associated with Google LLC or the Gemini team in any
-                    way.
+                    Ruang is an <strong>independent</strong> open-source project with its own name and logo. It is{' '}
+                    <strong>NOT</strong> affiliated with, endorsed by, maintained by, or associated with Google LLC or
+                    the Gemini team in any way.
                 </p>
             </div>
 

@@ -67,9 +67,7 @@ describe('MenuManager Coordinated Tests', () => {
                 const buildCall = (Menu.buildFromTemplate as any).mock.calls[0][0];
 
                 if (platform === 'darwin') {
-                    expect(buildCall).toEqual(
-                        expect.arrayContaining([expect.objectContaining({ label: 'Gemini Desktop' })])
-                    );
+                    expect(buildCall).toEqual(expect.arrayContaining([expect.objectContaining({ label: 'Ruang' })]));
                 } else {
                     expect(buildCall).toEqual(expect.arrayContaining([expect.objectContaining({ label: 'File' })]));
                 }
@@ -146,9 +144,7 @@ describe('MenuManager Coordinated Tests', () => {
 
                 const template = (Menu.buildFromTemplate as any).mock.calls[0][0];
 
-                const fileOrAppMenu = template.find(
-                    (menu: any) => menu.label === 'File' || menu.label === 'Gemini Desktop'
-                );
+                const fileOrAppMenu = template.find((menu: any) => menu.label === 'File' || menu.label === 'Ruang');
                 expect(fileOrAppMenu).toBeDefined();
 
                 const settingsItem = fileOrAppMenu.submenu?.find?.((item: any) => item.label === 'Settings...');

@@ -3,6 +3,7 @@ import type { MenuDefinition } from './menuTypes';
 import { createRendererLogger } from '../../utils';
 import { getReleaseNotesUrl } from '../../../shared/utils/releaseNotes';
 import { PROJECT_TOOL_LINKS } from '../../../shared/constants/urls';
+import { APP_NAME } from '../../../shared/constants/app';
 
 declare const __APP_VERSION__: string;
 
@@ -239,7 +240,7 @@ export function useMenuDefinitions(): MenuDefinition[] {
                 { separator: true },
                 {
                     id: 'menu-help-about',
-                    label: 'About Gemini Desktop',
+                    label: `About ${APP_NAME}`,
                     action: () => {
                         window.electronAPI?.openOptions('about');
                     },

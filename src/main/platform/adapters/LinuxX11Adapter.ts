@@ -30,7 +30,7 @@ type DesktopNameCapableApp = Electron.App & {
 /** Default WaylandStatus for non-Wayland contexts */
 const DEFAULT_WAYLAND_STATUS: WaylandStatus = {
     isWayland: false,
-    desktopEnvironment: 'unknown',
+    browserEnvironment: 'unknown',
     deVersion: null,
     portalAvailable: false,
     portalMethod: 'none',
@@ -42,21 +42,21 @@ export class LinuxX11Adapter implements PlatformAdapter {
     /**
      * Apply Linux-specific app configuration at startup.
      *
-     * Sets app name, WM_CLASS, and desktop name for proper DE integration.
+     * Sets app name, WM_CLASS, and browser name for proper DE integration.
      * Does NOT log Wayland-specific messages (this is X11).
      */
     applyAppConfiguration(app: Electron.App, logger: Logger): void {
         // Set internal app name to match the executable/id for better WM_CLASS matching
-        app.setName('gemini-desktop');
+        app.setName('gemini-browser');
 
         // Set X11 WM_CLASS so DEs identify the app correctly in task managers
-        app.commandLine.appendSwitch('class', 'gemini-desktop');
+        app.commandLine.appendSwitch('class', 'ruang-browser');
 
-        // Set desktop name for integration
+        // Set browser name for integration
         try {
-            const desktopNameCapableApp = app as DesktopNameCapableApp;
-            if (typeof desktopNameCapableApp.setDesktopName === 'function') {
-                desktopNameCapableApp.setDesktopName('gemini-desktop');
+            const browserNameCapableApp = app as DesktopNameCapableApp;
+            if (typeof browserNameCapableApp.setDesktopName === 'function') {
+                browserNameCapableApp.setDesktopName('ruang-browser');
             }
         } catch (e) {
             logger.error('Error calling setDesktopName:', e);
@@ -142,7 +142,7 @@ export class LinuxX11Adapter implements PlatformAdapter {
     // ----- Window methods -----
 
     getMainWindowPlatformConfig(): MainWindowPlatformConfig {
-        return { wmClass: 'gemini-desktop' };
+        return { wmClass: 'ruang-browser' };
     }
 
     hideToTray(window: Electron.BrowserWindow): void {

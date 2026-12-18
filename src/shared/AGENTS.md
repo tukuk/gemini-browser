@@ -11,7 +11,8 @@ Primary files and folders:
 - `src/shared/constants/urls.ts` — canonical URLs shared by main and renderer
 - `src/shared/types/ipc.ts` — typed preload/renderer contract (`ElectronAPI`)
 - `src/shared/types/tabs.ts` — shared tab state and payload shapes
-- `src/shared/types/workspace.ts` — project file list contracts shared by IPC and renderer
+- `src/shared/types/workspace.ts` — project file list and task event contracts shared by IPC and renderer
+- `src/shared/constants/app.ts` — app identity shared by main and renderer
 - `src/shared/types/` — cross-boundary payloads and state types
 - `src/shared/utils/` — shared pure helpers safe to reuse across boundaries
 

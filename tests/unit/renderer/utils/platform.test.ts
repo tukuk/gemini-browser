@@ -18,7 +18,7 @@ describe('Renderer Platform Utils - Wayland Support', () => {
             const mockStatus = {
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27.0',
                     portalAvailable: true,
                     portalMethod: 'chromium-flag',

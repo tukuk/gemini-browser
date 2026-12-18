@@ -50,7 +50,7 @@ import { LinuxX11Adapter } from '../../../../src/main/platform/adapters/LinuxX11
 /** Default WaylandStatus for non-Wayland / X11 contexts */
 const DEFAULT_WAYLAND_STATUS: WaylandStatus = {
     isWayland: false,
-    desktopEnvironment: 'unknown',
+    browserEnvironment: 'unknown',
     deVersion: null,
     portalAvailable: false,
     portalMethod: 'none',
@@ -59,7 +59,7 @@ const DEFAULT_WAYLAND_STATUS: WaylandStatus = {
 /** Wayland status with portal available (KDE Plasma 6) */
 const WAYLAND_PORTAL_AVAILABLE: WaylandStatus = {
     isWayland: true,
-    desktopEnvironment: 'kde',
+    browserEnvironment: 'kde',
     deVersion: '6',
     portalAvailable: true,
     portalMethod: 'none',
@@ -68,7 +68,7 @@ const WAYLAND_PORTAL_AVAILABLE: WaylandStatus = {
 /** Wayland status with portal unavailable */
 const WAYLAND_PORTAL_UNAVAILABLE: WaylandStatus = {
     isWayland: true,
-    desktopEnvironment: 'unknown',
+    browserEnvironment: 'unknown',
     deVersion: null,
     portalAvailable: false,
     portalMethod: 'none',
@@ -116,14 +116,14 @@ describe('LinuxWaylandAdapter', () => {
     });
 
     describe('applyAppConfiguration()', () => {
-        it('should set app name to "gemini-desktop"', () => {
+        it('should set app name to "gemini-browser"', () => {
             const app = createMockApp();
             const logger = createMockLogger();
             mockGetWaylandPlatformStatus.mockReturnValue(WAYLAND_PORTAL_AVAILABLE);
 
             adapter.applyAppConfiguration(app, logger);
 
-            expect(app.setName).toHaveBeenCalledWith('gemini-desktop');
+            expect(app.setName).toHaveBeenCalledWith('gemini-browser');
         });
 
         it('should set WM_CLASS via commandLine switch', () => {
@@ -133,7 +133,7 @@ describe('LinuxWaylandAdapter', () => {
 
             adapter.applyAppConfiguration(app, logger);
 
-            expect(app.commandLine.appendSwitch).toHaveBeenCalledWith('class', 'gemini-desktop');
+            expect(app.commandLine.appendSwitch).toHaveBeenCalledWith('class', 'ruang-browser');
         });
 
         it('should call setDesktopName if available', () => {
@@ -143,7 +143,7 @@ describe('LinuxWaylandAdapter', () => {
 
             adapter.applyAppConfiguration(app, logger);
 
-            expect((app as any).setDesktopName).toHaveBeenCalledWith('gemini-desktop');
+            expect((app as any).setDesktopName).toHaveBeenCalledWith('ruang-browser');
         });
 
         it('should log Wayland detection status', () => {
@@ -176,7 +176,7 @@ describe('LinuxWaylandAdapter', () => {
             adapter.applyAppConfiguration(app, logger);
 
             expect(logger.warn).toHaveBeenCalledWith(
-                'Portal registration not available on unknown — unsupported desktop environment or no session bus'
+                'Portal registration not available on unknown — unsupported browser environment or no session bus'
             );
         });
 
@@ -315,7 +315,7 @@ describe('LinuxWaylandAdapter', () => {
 
     describe('getMainWindowPlatformConfig()', () => {
         it('should return wmClass for Linux WM integration', () => {
-            expect(adapter.getMainWindowPlatformConfig()).toEqual({ wmClass: 'gemini-desktop' });
+            expect(adapter.getMainWindowPlatformConfig()).toEqual({ wmClass: 'ruang-browser' });
         });
     });
 
@@ -449,13 +449,13 @@ describe('LinuxX11Adapter', () => {
     });
 
     describe('applyAppConfiguration()', () => {
-        it('should set app name to "gemini-desktop"', () => {
+        it('should set app name to "gemini-browser"', () => {
             const app = createMockApp();
             const logger = createMockLogger();
 
             adapter.applyAppConfiguration(app, logger);
 
-            expect(app.setName).toHaveBeenCalledWith('gemini-desktop');
+            expect(app.setName).toHaveBeenCalledWith('gemini-browser');
         });
 
         it('should set WM_CLASS via commandLine switch', () => {
@@ -464,7 +464,7 @@ describe('LinuxX11Adapter', () => {
 
             adapter.applyAppConfiguration(app, logger);
 
-            expect(app.commandLine.appendSwitch).toHaveBeenCalledWith('class', 'gemini-desktop');
+            expect(app.commandLine.appendSwitch).toHaveBeenCalledWith('class', 'ruang-browser');
         });
 
         it('should call setDesktopName if available', () => {
@@ -473,7 +473,7 @@ describe('LinuxX11Adapter', () => {
 
             adapter.applyAppConfiguration(app, logger);
 
-            expect((app as any).setDesktopName).toHaveBeenCalledWith('gemini-desktop');
+            expect((app as any).setDesktopName).toHaveBeenCalledWith('ruang-browser');
         });
 
         it('should not log Wayland-specific messages', () => {
@@ -618,7 +618,7 @@ describe('LinuxX11Adapter', () => {
 
     describe('getMainWindowPlatformConfig()', () => {
         it('should return wmClass for Linux WM integration', () => {
-            expect(adapter.getMainWindowPlatformConfig()).toEqual({ wmClass: 'gemini-desktop' });
+            expect(adapter.getMainWindowPlatformConfig()).toEqual({ wmClass: 'ruang-browser' });
         });
     });
 

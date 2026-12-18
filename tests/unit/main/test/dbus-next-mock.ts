@@ -13,7 +13,7 @@ const mockConnection = {
         getInterface: vi.fn().mockReturnValue({
             CreateSession: vi.fn().mockResolvedValue({ session_handle: '/test/session' }),
             BindShortcuts: vi.fn().mockResolvedValue(undefined),
-            Get: vi.fn().mockResolvedValue(['org.freedesktop.portal.GlobalShortcuts']),
+            Get: vi.fn().mockResolvedValue(['org.freebrowser.portal.GlobalShortcuts']),
             on: vi.fn(),
         }),
     }),

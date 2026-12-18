@@ -12,6 +12,7 @@ import type { MenuItemConstructorOptions } from 'electron';
 import type { WaylandStatus } from '../../../shared/types/hotkeys';
 import type { Logger } from '../../types';
 import type { PlatformAdapter } from '../PlatformAdapter';
+import { LEGACY_APP_NAME } from '../../../shared/constants/app';
 import type {
     HotkeyRegistrationPlan,
     ShowBadgeParams,
@@ -26,7 +27,7 @@ import type {
 /** Default WaylandStatus for non-Linux platforms */
 const DEFAULT_WAYLAND_STATUS: WaylandStatus = {
     isWayland: false,
-    desktopEnvironment: 'unknown',
+    browserEnvironment: 'unknown',
     deVersion: null,
     portalAvailable: false,
     portalMethod: 'none',
@@ -40,7 +41,7 @@ export class MacAdapter implements PlatformAdapter {
      * Sets the display name shown in the menu bar and Dock.
      */
     applyAppConfiguration(app: Electron.App, _logger: Logger): void {
-        app.setName('Gemini Desktop');
+        app.setName(LEGACY_APP_NAME);
     }
 
     /**
@@ -158,7 +159,7 @@ export class MacAdapter implements PlatformAdapter {
     getDockMenuTemplate(callbacks: DockMenuCallbacks): MenuItemConstructorOptions[] | null {
         return [
             {
-                label: 'Show Gemini',
+                label: 'Show Ruang',
                 click: () => callbacks.restoreFromTray(),
             },
             { type: 'separator' },

@@ -137,14 +137,14 @@ export const DEFAULT_ACCELERATORS: HotkeyAccelerators = {
 // ==========================================================================
 
 /**
- * Supported Linux desktop environments for Wayland global hotkey detection.
+ * Supported Linux browser environments for Wayland global hotkey detection.
  * - 'kde': KDE Plasma (supports XDG Desktop Portal GlobalShortcuts)
  * - 'gnome': GNOME
  * - 'hyprland': Hyprland
  * - 'sway': Sway
  * - 'cosmic': COSMIC
  * - 'deepin': Deepin
- * - 'unknown': Unrecognized or unsupported desktop environment
+ * - 'unknown': Unrecognized or unsupported browser environment
  */
 export type DesktopEnvironment = 'kde' | 'gnome' | 'hyprland' | 'sway' | 'cosmic' | 'deepin' | 'unknown';
 
@@ -163,8 +163,8 @@ export type PortalMethod = 'chromium-flag' | 'dbus-direct' | 'dbus-fallback' | '
 export interface WaylandStatus {
     /** Whether the current session is running under Wayland */
     isWayland: boolean;
-    /** Detected desktop environment */
-    desktopEnvironment: DesktopEnvironment;
+    /** Detected browser environment */
+    browserEnvironment: DesktopEnvironment;
     /** Desktop environment version string, or null if not detected */
     deVersion: string | null;
     /** Whether XDG Desktop Portal GlobalShortcuts is available */

@@ -110,7 +110,7 @@ DEBUG_DBUS=1 npx vitest tests/unit/main/utils/dbusFallback.test.ts -t "P0:" --re
 
 - HotkeyManager initialized with 2 hotkeys: `quickChat`, `peekAndHide` (Wayland global hotkeys only)
 - Wayland detection returns `portalAvailable: true`
-- D-Bus CreateSession succeeds (session path = `/org/freedesktop/portal/desktop/request/1_0/path1`)
+- D-Bus CreateSession succeeds (session path = `/org/freebrowser/portal/browser/request/1_0/path1`)
 
 **Steps**:
 
@@ -141,13 +141,13 @@ vi.mock('dbus-next', () => ({
     sessionBus: {
         getProxyObject: vi.fn().mockResolvedValue({
             getInterface: vi.fn().mockReturnValue({
-                CreateSession: vi.fn().mockResolvedValue('/org/freedesktop/portal/desktop/request/1_0/path1'),
+                CreateSession: vi.fn().mockResolvedValue('/org/freebrowser/portal/browser/request/1_0/path1'),
                 BindShortcuts: vi.fn().mockImplementation(async (opts) => {
                     // Simulate batched response: quick success for quickChat
                     process.nextTick(() => {
-                        simulateResponse('/org/freedesktop/portal/desktop/request/1_0/path1', 0, {});
+                        simulateResponse('/org/freebrowser/portal/browser/request/1_0/path1', 0, {});
                     });
-                    return '/org/freedesktop/portal/desktop/request/1_0/path2';
+                    return '/org/freebrowser/portal/browser/request/1_0/path2';
                 }),
             }),
         }),
@@ -157,9 +157,9 @@ vi.mock('dbus-next', () => ({
 // For peekAndHide failure, mock second BindShortcuts call
 mockBindShortcuts.mockImplementationOnce(async (opts) => {
     process.nextTick(() => {
-        simulateResponse('/org/freedesktop/portal/desktop/request/1_0/path2', 2, {});
+        simulateResponse('/org/freebrowser/portal/browser/request/1_0/path2', 2, {});
     });
-    return '/org/freedesktop/portal/desktop/request/1_0/path2';
+    return '/org/freebrowser/portal/browser/request/1_0/path2';
 });
 ```
 
@@ -178,7 +178,7 @@ mockBindShortcuts.mockImplementationOnce(async (opts) => {
 **Steps**:
 
 1. Mock `CreateSession` to succeed
-2. Mock `BindShortcuts` to throw `Error('org.freedesktop.DBus.Error.NotConnected')`
+2. Mock `BindShortcuts` to throw `Error('org.freebrowser.DBus.Error.NotConnected')`
 3. Call `hotkeyManager.registerShortcuts()`
 4. Simulate D-Bus connection drop (e.g., portal daemon restart)
 
@@ -199,8 +199,8 @@ mockBindShortcuts.mockImplementationOnce(async (opts) => {
 **Mocking Strategy**:
 
 ```typescript
-mockCreateSession.mockResolvedValue('/org/freedesktop/portal/desktop/request/1_0/session1');
-mockBindShortcuts.mockRejectedValue(new Error('org.freedesktop.DBus.Error.NotConnected'));
+mockCreateSession.mockResolvedValue('/org/freebrowser/portal/browser/request/1_0/session1');
+mockBindShortcuts.mockRejectedValue(new Error('org.freebrowser.DBus.Error.NotConnected'));
 
 // Verify cleanup
 expect(destroySession).toHaveBeenCalled();
@@ -262,7 +262,7 @@ function simulatePortalResponse(requestPath: string, code: number, results: Reco
     process.nextTick(() => {
         connection.emit('message', {
             type: 4, // DBUS_MESSAGE_TYPE_SIGNAL
-            interface: 'org.freedesktop.portal.Request',
+            interface: 'org.freebrowser.portal.Request',
             member: 'Response',
             path: requestPath,
             body: [code, results],
@@ -272,10 +272,10 @@ function simulatePortalResponse(requestPath: string, code: number, results: Reco
 
 // Test user dismissal
 it('should distinguish user dismissal (code=1) from error (code=2)', async () => {
-    mockBindShortcuts.mockResolvedValue('/org/freedesktop/portal/desktop/request/1_0/req1');
+    mockBindShortcuts.mockResolvedValue('/org/freebrowser/portal/browser/request/1_0/req1');
 
     const results = await dbusFallback.registerViaDBus([...]);
-    simulatePortalResponse('/org/freedesktop/portal/desktop/request/1_0/req1', 1, {});
+    simulatePortalResponse('/org/freebrowser/portal/browser/request/1_0/req1', 1, {});
 
     const result = await waitForResult();
     expect(result.error).toMatch(/user.*dismissal|canceled/i);
@@ -382,7 +382,7 @@ expect(results.registrationResults).toMatchObject([
 // Track session creation
 const sessionPaths: string[] = [];
 mockCreateSession.mockImplementation(async () => {
-    const path = `/org/freedesktop/portal/desktop/request/1_0/session${sessionPaths.length}`;
+    const path = `/org/freebrowser/portal/browser/request/1_0/session${sessionPaths.length}`;
     sessionPaths.push(path);
     return path;
 });
@@ -522,8 +522,8 @@ describe('P0/P1: Wayland Hotkey Registration', () => {
 
 ### References
 
-- **D-Bus Portal Spec**: https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html
-- **Signal Types**: https://dbus.freedesktop.org/doc/dbus-daemon.1.html (Message Type 4 = SIGNAL)
+- **D-Bus Portal Spec**: https://flatpak.github.io/xdg-browser-portal/docs/doc-org.freebrowser.portal.GlobalShortcuts.html
+- **Signal Types**: https://dbus.freebrowser.org/doc/dbus-daemon.1.html (Message Type 4 = SIGNAL)
 - **Error Codes**: XDG portal returns 0 (success), 1 (user dismissed), 2+ (error)
 - **Source Implementation**: `src/main/managers/hotkeyManager.ts`, `src/main/utils/dbusFallback.ts`
 

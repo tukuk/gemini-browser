@@ -13,7 +13,7 @@
       - img-src 'self' data: https:: Images from same origin, data URIs, and HTTPS
       - font-src 'self': Fonts only from same origin
       - connect-src 'self' https://gemini.google.com: API calls to self and Gemini
-      - frame-src https://gemini.google.com https://aistudio.google.com: iframes only from Gemini
+      - frame-src Google services and loopback preview servers
     -->
         <meta
             http-equiv="Content-Security-Policy"
@@ -23,12 +23,12 @@
                    img-src 'self' data: https:; 
                    font-src 'self' https://fonts.gstatic.com; 
                    connect-src 'self' https://gemini.google.com https://*.google.com; 
-                   frame-src https://gemini.google.com https://aistudio.google.com https://*.google.com;"
+                   frame-src https://gemini.google.com https://aistudio.google.com https://*.google.com http://localhost:* http://127.0.0.1:* http://[::1]:*;"
         />
-        <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+        <link rel="icon" type="image/png" href="/icon.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Gemini Desktop - A desktop wrapper for Google Gemini" />
-        <title>Gemini Desktop</title>
+        <meta name="description" content="Ruang — a private browser workspace for Google Gemini and local projects" />
+        <title>Ruang</title>
     </head>
 
     <body>

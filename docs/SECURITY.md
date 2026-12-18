@@ -2,12 +2,12 @@
 
 ## Supported Versions
 
-| Version  | Supported              |
-| -------- | ---------------------- |
-| Latest   | ✅ Yes                 |
-| < Latest | ❌ No (please upgrade) |
+| Version  | Supported                      |
+| -------- | ------------------------------ |
+| Latest   | ✅ When a release is published |
+| < Latest | ❌ No (please upgrade)         |
 
-We only provide security updates for the latest release. Please keep your installation up to date.
+Ruang is still in development and has no published release yet. Until then, build only from source you have reviewed.
 
 ---
 
@@ -19,13 +19,7 @@ We take security seriously. If you discover a security vulnerability, please rep
 
 **Do NOT open a public issue for security vulnerabilities.**
 
-Instead, please email: **<github@benwendell.com>**
-
-Or use GitHub's private vulnerability reporting:
-
-1. Go to the [Security tab](https://github.com/bwendell/gemini-desktop/security)
-2. Click "Report a vulnerability"
-3. Fill out the form
+Use [GitHub's private vulnerability reporting](https://github.com/tukuk/gemini-browser/security/advisories/new) if it is enabled for the repository. If private reporting is unavailable, contact the repository owner privately through GitHub before sharing technical details.
 
 ### What to Include
 
@@ -37,18 +31,13 @@ Or use GitHub's private vulnerability reporting:
 
 ### Response Timeline
 
-| Action                   | Timeframe             |
-| ------------------------ | --------------------- |
-| Initial response         | Within 48 hours       |
-| Vulnerability assessment | Within 1 week         |
-| Fix development          | Depends on severity   |
-| Public disclosure        | After fix is released |
+Response and remediation times depend on maintainer availability and issue severity. The project does not guarantee a response deadline; coordinate disclosure privately where possible.
 
 ---
 
 ## Security Architecture
 
-Gemini Desktop follows Electron security best practices:
+Ruang follows Electron security best practices:
 
 ### ✅ What We Do
 
@@ -59,8 +48,8 @@ Gemini Desktop follows Electron security best practices:
 | **Node Integration**  | Disabled in renderer                                                          |
 | **Remote Module**     | Disabled                                                                      |
 | **Web Security**      | Enabled                                                                       |
-| **HTTPS Only**        | Only connects to google.com over HTTPS                                        |
-| **IPC Validation**    | All IPC messages are validated                                                |
+| **Network Policy**    | Remote app services use HTTPS; only loopback HTTP is allowed for previews     |
+| **IPC Validation**    | Boundary-sensitive handlers validate senders and payloads                     |
 | **Workspace access**  | Requires explicit folder selection; file access is scoped in main-process IPC |
 
 ### 🛡️ Automated Checks
@@ -69,26 +58,26 @@ We employ automated security scanning to ensure code quality and safety:
 
 - **CodeQL**: All code changes are scanned for vulnerabilities using GitHub's CodeQL.
 - **Dependency Auditing**: We regularly audit dependencies (`npm audit`) for known vulnerabilities.
-- **Open Source**: You can view our [Security Scan Workflows](https://github.com/bwendell/gemini-desktop/actions/workflows/scorecard.yml) publicly.
+- **Open Source**: Review the [repository workflows](https://github.com/tukuk/gemini-browser/actions).
 
 ### 🔒 Data Handling
 
 For detailed information on how we handle data, please see our [**Privacy Policy**](./PRIVACY.md).
 
 - **No telemetry** - Zero data collection or analytics
-- **No remote servers** - Only connects to Google's servers
-- **Local storage only** - All data stays on your machine
+- **No app backend** - The app itself connects to Google services and GitHub Releases for update metadata
+- **Local storage** - App settings and cookies remain on your machine
 - **Encrypted cookies** - Standard Chromium encryption
-- **Project workspace** - Only opens a folder after the user selects it; edits stay in that folder and are not uploaded by the workspace.
+- **Project workspace** - Only opens a folder after the user selects it; file edits are not uploaded by the workspace.
 
-The coding workspace reads and writes regular UTF-8 text files up to 1 MB. It rejects traversal paths and symlink files, skips common generated folders, and does not execute code or expose a terminal.
+The coding workspace reads and writes regular UTF-8 text files up to 1 MB. It rejects traversal paths and symlink files and skips common generated folders. Scripts and terminal commands run only after the user starts them, with the user's OS permissions; they can access other files or make network requests, so only run trusted code. Preview URLs are limited to loopback HTTP and loaded in a sandboxed frame.
 
 ### ⚠️ Known Limitations
 
-As a wrapper around `gemini.google.com`, we inherit any vulnerabilities in:
+For the embedded Gemini experience, we inherit vulnerabilities in:
 
 - The Gemini web application (Google's responsibility)
-- Chromium/Electron (we update regularly)
+- Chromium/Electron (dependencies are updated during development)
 
 ---
 
@@ -114,7 +103,7 @@ As a wrapper around `gemini.google.com`, we inherit any vulnerabilities in:
 
 ## Recognition
 
-We appreciate security researchers who help keep Gemini Desktop safe. With your permission, we'll acknowledge your contribution in our release notes.
+We appreciate security researchers who help keep Ruang safe. With your permission, we will acknowledge your contribution in the repository.
 
 ---
 
@@ -122,4 +111,4 @@ We appreciate security researchers who help keep Gemini Desktop safe. With your 
 
 This security policy may be updated from time to time. Check back for the latest version.
 
-Last updated: January 2026
+Last updated: December 2026

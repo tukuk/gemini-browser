@@ -10,3 +10,12 @@ export interface WorkspaceInfo {
     entries: WorkspaceFileEntry[];
     truncated: boolean;
 }
+
+export interface WorkspaceTaskEvent {
+    runId: string;
+    type: 'output' | 'error' | 'exit';
+    stream?: 'stdout' | 'stderr';
+    text?: string;
+    exitCode?: number | null;
+    signal?: string | null;
+}

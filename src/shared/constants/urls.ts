@@ -3,7 +3,8 @@
  */
 
 export const GEMINI_APP_URL = 'https://gemini.google.com/app';
-export const GITHUB_REPO_URL = 'https://github.com/bwendell/gemini-desktop';
+export const GITHUB_REPO_URL = 'https://github.com/tukuk/gemini-browser';
+export const GITHUB_REPO_API_URL = 'https://api.github.com/repos/tukuk/gemini-browser';
 
 export const PROJECT_TOOL_LINKS = [
     { id: 'litert', label: 'LiteRT', url: 'https://ai.google.dev/edge/litert' },

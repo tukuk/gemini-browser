@@ -3,16 +3,16 @@
  * Standalone D-Bus GlobalShortcuts test script v3.
  *
  * Uses low-level bus message handling for proper XDG portal signal handling.
- * This is the correct approach for dbus-next with XDG desktop portals.
+ * This is the correct approach for dbus-next with XDG browser portals.
  *
  * Usage: node scripts/dbus-hotkey-test.mjs
  */
 
 import dbus from 'dbus-next';
 
-const PORTAL_BUS_NAME = 'org.freedesktop.portal.Desktop';
-const PORTAL_OBJECT_PATH = '/org/freedesktop/portal/desktop';
-const GLOBAL_SHORTCUTS_INTERFACE = 'org.freedesktop.portal.GlobalShortcuts';
+const PORTAL_BUS_NAME = 'org.freebrowser.portal.Desktop';
+const PORTAL_OBJECT_PATH = '/org/freebrowser/portal/browser';
+const GLOBAL_SHORTCUTS_INTERFACE = 'org.freebrowser.portal.GlobalShortcuts';
 
 const { Variant, Message } = dbus;
 
@@ -32,7 +32,7 @@ function waitForResponse(bus, requestPath, timeoutMs = 5000) {
             if (
                 msg.type === 4 /* SIGNAL */ &&
                 msg.path === requestPath &&
-                msg.interface === 'org.freedesktop.portal.Request' &&
+                msg.interface === 'org.freebrowser.portal.Request' &&
                 msg.member === 'Response'
             ) {
                 clearTimeout(timeout);
@@ -78,9 +78,9 @@ async function main() {
     try {
         await bus.call(
             new Message({
-                destination: 'org.freedesktop.DBus',
-                path: '/org/freedesktop/DBus',
-                interface: 'org.freedesktop.DBus',
+                destination: 'org.freebrowser.DBus',
+                path: '/org/freebrowser/DBus',
+                interface: 'org.freebrowser.DBus',
                 member: 'AddMatch',
                 signature: 's',
                 body: [`type='signal',interface='${GLOBAL_SHORTCUTS_INTERFACE}',member='Activated'`],
@@ -107,7 +107,7 @@ async function main() {
     const timestamp = Date.now();
     const handleToken = `test_h_${timestamp}`;
     const sessionHandleToken = `test_s_${timestamp}`;
-    const expectedRequestPath = `/org/freedesktop/portal/desktop/request/${senderClean}/${handleToken}`;
+    const expectedRequestPath = `/org/freebrowser/portal/browser/request/${senderClean}/${handleToken}`;
 
     console.log(`\n--- CreateSession ---`);
     console.log(`Request path: ${expectedRequestPath}`);
@@ -131,16 +131,16 @@ async function main() {
         const sessionHandleVariant = response.results?.session_handle;
         const sessionHandleValue = sessionHandleVariant?.value || sessionHandleVariant;
         sessionPath =
-            sessionHandleValue || `/org/freedesktop/portal/desktop/session/${senderClean}/${sessionHandleToken}`;
+            sessionHandleValue || `/org/freebrowser/portal/browser/session/${senderClean}/${sessionHandleToken}`;
     } catch (err) {
         console.warn(`CreateSession Response error: ${err.message}`);
-        sessionPath = `/org/freedesktop/portal/desktop/session/${senderClean}/${sessionHandleToken}`;
+        sessionPath = `/org/freebrowser/portal/browser/session/${senderClean}/${sessionHandleToken}`;
     }
     console.log(`Session path: ${sessionPath}`);
 
     // ----- BindShortcuts -----
     const bindHandleToken = `test_b_${timestamp}`;
-    const bindRequestPath = `/org/freedesktop/portal/desktop/request/${senderClean}/${bindHandleToken}`;
+    const bindRequestPath = `/org/freebrowser/portal/browser/request/${senderClean}/${bindHandleToken}`;
 
     const shortcuts = [
         [
@@ -185,7 +185,7 @@ async function main() {
 
     // ----- ListShortcuts -----
     const listHandleToken = `test_l_${timestamp}`;
-    const listRequestPath = `/org/freedesktop/portal/desktop/request/${senderClean}/${listHandleToken}`;
+    const listRequestPath = `/org/freebrowser/portal/browser/request/${senderClean}/${listHandleToken}`;
 
     console.log(`\n--- ListShortcuts ---`);
     const listResponsePromise = waitForResponse(bus, listRequestPath, 5000);

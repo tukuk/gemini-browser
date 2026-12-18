@@ -27,9 +27,9 @@ describe('Release Build: Packaged Resources', () => {
         });
 
         if (isLinuxSync()) {
-            expect(appName).toMatch(/^(Gemini Desktop|gemini-desktop)$/);
+            expect(appName).toBe('Ruang');
         } else {
-            expect(appName).toBe('Gemini Desktop');
+            expect(appName).toBe('Ruang');
         }
     });
 

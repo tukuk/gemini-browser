@@ -399,7 +399,7 @@ export class HotkeyIpcHandler extends BaseIpcHandler {
             return {
                 waylandStatus: {
                     isWayland: false,
-                    desktopEnvironment: 'unknown' as const,
+                    browserEnvironment: 'unknown' as const,
                     deVersion: null,
                     portalAvailable: false,
                     portalMethod: 'none' as const,

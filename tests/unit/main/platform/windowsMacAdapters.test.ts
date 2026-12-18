@@ -16,7 +16,7 @@ vi.mock('../../../../src/main/utils/constants', () => ({
     isLinux: false,
     isWindows: true,
     isWayland: false,
-    APP_ID: 'com.benwendell.gemini-desktop',
+    APP_ID: 'com.ruang.browser',
 }));
 
 vi.mock('../../../../src/main/utils/logger', () => ({
@@ -46,7 +46,7 @@ import { MacAdapter } from '../../../../src/main/platform/adapters/MacAdapter';
 /** Default WaylandStatus for non-Wayland / non-Linux contexts */
 const DEFAULT_WAYLAND_STATUS: WaylandStatus = {
     isWayland: false,
-    desktopEnvironment: 'unknown',
+    browserEnvironment: 'unknown',
     deVersion: null,
     portalAvailable: false,
     portalMethod: 'none',
@@ -103,7 +103,7 @@ describe('WindowsAdapter', () => {
             expect(app.setName).toHaveBeenCalledWith('Gemini Desktop');
         });
 
-        it('should NOT set WM_CLASS or desktop name (Windows-only)', () => {
+        it('should NOT set WM_CLASS or browser name (Windows-only)', () => {
             const app = createMockApp();
             const logger = createMockLogger();
 
@@ -120,7 +120,7 @@ describe('WindowsAdapter', () => {
 
             adapter.applyAppUserModelId(app);
 
-            expect(app.setAppUserModelId).toHaveBeenCalledWith('com.benwendell.gemini-desktop');
+            expect(app.setAppUserModelId).toHaveBeenCalledWith('com.ruang.browser');
         });
     });
 
@@ -415,7 +415,7 @@ describe('MacAdapter', () => {
             expect(app.setName).toHaveBeenCalledWith('Gemini Desktop');
         });
 
-        it('should NOT set WM_CLASS or desktop name (Mac-only)', () => {
+        it('should NOT set WM_CLASS or browser name (Mac-only)', () => {
             const app = createMockApp();
             const logger = createMockLogger();
 
@@ -634,7 +634,7 @@ describe('MacAdapter', () => {
             expect(Array.isArray(template)).toBe(true);
         });
 
-        it('should include Show Gemini and Settings entries', () => {
+        it('should include Show Ruang and Settings entries', () => {
             const callbacks = {
                 restoreFromTray: vi.fn(),
                 createOptionsWindow: vi.fn(),
@@ -642,19 +642,19 @@ describe('MacAdapter', () => {
             const template = adapter.getDockMenuTemplate(callbacks)!;
 
             const labels = template.filter((item) => item.label).map((item) => item.label);
-            expect(labels).toContain('Show Gemini');
+            expect(labels).toContain('Show Ruang');
             expect(labels).toContain('Settings');
         });
 
-        it('should call restoreFromTray when Show Gemini is clicked', () => {
+        it('should call restoreFromTray when Show Ruang is clicked', () => {
             const callbacks = {
                 restoreFromTray: vi.fn(),
                 createOptionsWindow: vi.fn(),
             };
             const template = adapter.getDockMenuTemplate(callbacks)!;
 
-            const showGemini = template.find((item) => item.label === 'Show Gemini');
-            showGemini?.click?.(null as any, null as any, null as any);
+            const showRuang = template.find((item) => item.label === 'Show Ruang');
+            showRuang?.click?.(null as any, null as any, null as any);
 
             expect(callbacks.restoreFromTray).toHaveBeenCalled();
         });

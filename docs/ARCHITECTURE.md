@@ -1,19 +1,19 @@
-# Architecture Reference
+# Ruang Architecture Reference
 
-This document is the durable architecture map for Gemini Desktop. It is written for contributors and AI agents who need a trustworthy view of the live runtime boundaries, data flows, and source-of-truth files.
+This document is the durable architecture map for Ruang. It is written for contributors and AI agents who need a trustworthy view of the live runtime boundaries, data flows, and source-of-truth files.
 
 Use this document to understand how the application is organized. Use the code paths linked in each section when you need implementation detail.
 
 ## System Overview
 
-Gemini Desktop is an Electron application with three primary runtime boundaries:
+Ruang is an Electron application with three primary runtime boundaries:
 
 - The main process composes managers, owns native integrations, and coordinates application lifecycle.
 - The preload bridge exposes a typed `window.electronAPI` surface to renderer code.
 - The renderer hosts a React shell that manages tabs and embeds Gemini inside iframe-based tab panels.
 
 ```text
-+----------------------------- Gemini Desktop ------------------------------+
++---------------------------------- Ruang ----------------------------------+
 |                                                                          |
 |  Main Process                                                            |
 |  - main.ts boots the app                                                 |
@@ -70,7 +70,13 @@ The renderer is a React application. It owns visual state, tab interactions, opt
 
 ### External Dependency
 
-The application embeds the Gemini web app in iframes and keeps authentication in Chromium session storage. `MainWindow` injects desktop enhancements, including the Projects & Tools panel, only into Gemini frames; its fixed external links come from `src/shared/constants/urls.ts`. These overlays belong to Gemini Desktop and do not modify Google's website or the user's Google account. There is no separate Gemini Desktop backend service.
+The application embeds the Gemini web app in iframes and keeps authentication in Chromium session storage. `MainWindow` injects browser enhancements, including the Projects & Tools panel, only into Gemini frames; its fixed external links come from `src/shared/constants/urls.ts`. These overlays belong to Ruang and do not modify Google's website or the user's Google account. There is no separate Ruang backend service.
+
+### Local Coding Workspace
+
+The optional workspace is scoped to the folder selected by the user. `WorkspaceIpcHandler` validates file access, lists valid `package.json` scripts, launches selected scripts or a shell from that folder, routes output to the requesting window, and stops child processes when the folder or window is closed. Terminal commands execute with the user's operating-system permissions and may access other paths or the network; the workspace does not claim to sandbox user-started programs.
+
+`WorkspaceToolsPanel` exposes task output, the basic terminal, and a live preview. Preview URLs are validated in the main process and limited to HTTP on `localhost`, `127.0.0.1`, or `::1`; the iframe is sandboxed without top-level navigation or same-origin privileges. This is not a full debugger or an interactive TTY.
 
 ## Main-Process Composition
 
@@ -348,7 +354,7 @@ This layer exists so the rest of the main process can depend on stable abstracti
 
 ## Data Persistence
 
-Gemini Desktop uses local persistence only.
+Ruang uses local persistence only. The app keeps the existing Gemini Desktop user-data directory so upgrades do not discard saved settings, cookies, or local session state.
 
 ### Settings and Feature State
 

@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { existsSync } from 'fs';
 
 const { mockApp, mockSession, mockBrowserWindow } = vi.hoisted(() => {
     const mockApp = {
@@ -57,7 +58,7 @@ const mockAdapter = vi.hoisted(() => ({
         mode: 'wayland-dbus',
         waylandStatus: {
             isWayland: true,
-            desktopEnvironment: 'kde',
+            browserEnvironment: 'kde',
             deVersion: '6',
             portalAvailable: true,
             portalMethod: 'none',
@@ -65,7 +66,7 @@ const mockAdapter = vi.hoisted(() => ({
     }),
     getWaylandStatus: vi.fn().mockReturnValue({
         isWayland: true,
-        desktopEnvironment: 'kde',
+        browserEnvironment: 'kde',
         deVersion: '6',
         portalAvailable: true,
         portalMethod: 'none',
@@ -245,6 +246,15 @@ describe('main.ts', () => {
         await import('../../../src/main/main');
 
         expect(mockAdapter.applyAppUserModelId).toHaveBeenCalledWith(mockApp);
+    });
+
+    it('retains the previous Linux user data directory when it already exists', async () => {
+        vi.mocked(existsSync).mockImplementation((filePath) => filePath === '/mock/userData/gemini-desktop');
+
+        await import('../../../src/main/main');
+
+        expect(mockApp.setPath).toHaveBeenCalledWith('userData', '/mock/userData/gemini-desktop');
+        vi.mocked(existsSync).mockReturnValue(false);
     });
 
     it('does not enable GlobalShortcutsPortal chromium flag', async () => {

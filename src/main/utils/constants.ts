@@ -5,8 +5,10 @@
 
 import type { BrowserWindowConstructorOptions } from 'electron';
 import * as electron from 'electron';
-import { getWaylandStatus } from './waylandDetector';
+import { APP_NAME } from '../../shared/constants/app';
+import { GITHUB_REPO_URL } from '../../shared/constants/urls';
 import type { WaylandStatus } from '../../shared/types/hotkeys';
+import { getWaylandStatus } from './waylandDetector';
 
 // Import app separately — some test mocks may not define it.
 let app: typeof electron.app | undefined;
@@ -75,7 +77,7 @@ export const GOOGLE_SIGNIN_URL = `${GOOGLE_ACCOUNTS_URL}/signin` as const;
 /**
  * GitHub repository base URL.
  */
-export const GITHUB_REPO_URL = 'https://github.com/bwendell/gemini-desktop' as const;
+export { GITHUB_REPO_URL };
 
 /**
  * GitHub issues URL for bug reports.
@@ -323,13 +325,13 @@ export function getWaylandPlatformStatus(): WaylandStatus {
  * Application ID used for Windows notifications, taskbar grouping, and app identification.
  * Must match `appId` in `config/electron-builder.config.cjs` for consistency.
  */
-export const APP_ID = 'com.benwendell.gemini-desktop' as const;
+export const APP_ID = 'com.ruang.browser' as const;
 
 /**
  * Application display name used in notifications, dialogs, and UI.
  * Must match `productName` in `package.json` for consistency.
  */
-export const APP_NAME = 'Gemini Desktop' as const;
+export { APP_NAME };
 
 /**
  * Fallback timeout (ms) if ready-to-show event doesn't fire.
@@ -369,7 +371,7 @@ export interface TrayMenuItem {
  * TrayManager iterates over these to build the context menu.
  */
 export const TRAY_MENU_ITEMS: Record<string, TrayMenuItem> = {
-    SHOW: { label: 'Show Gemini Desktop', id: 'show' },
+    SHOW: { label: `Show ${APP_NAME}`, id: 'show' },
     SEPARATOR: { label: '', id: 'separator', isSeparator: true },
     QUIT: { label: 'Quit', id: 'quit' },
 };
@@ -377,4 +379,4 @@ export const TRAY_MENU_ITEMS: Record<string, TrayMenuItem> = {
 /**
  * Tooltip for the tray icon.
  */
-export const TRAY_TOOLTIP = 'Gemini Desktop' as const;
+export const TRAY_TOOLTIP = APP_NAME;

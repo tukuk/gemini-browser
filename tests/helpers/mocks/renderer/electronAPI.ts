@@ -189,6 +189,14 @@ export function createMockElectronAPI(overrides: MockElectronAPIOverrides = {}):
         readWorkspaceFile: vi.fn().mockResolvedValue(''),
         saveWorkspaceFile: vi.fn().mockResolvedValue(undefined),
         createWorkspaceFile: vi.fn().mockResolvedValue('new-file.ts'),
+        getWorkspaceScripts: vi.fn().mockResolvedValue([]),
+        runWorkspaceScript: vi.fn().mockResolvedValue(undefined),
+        openWorkspaceTerminal: vi.fn().mockResolvedValue(undefined),
+        writeWorkspaceTerminal: vi.fn().mockResolvedValue(undefined),
+        toggleWorkspaceDevTools: vi.fn().mockResolvedValue(undefined),
+        stopWorkspaceScript: vi.fn().mockResolvedValue(true),
+        prepareWorkspacePreview: vi.fn().mockImplementation((url: string) => Promise.resolve(url)),
+        onWorkspaceTaskEvent: vi.fn().mockReturnValue(defaultUnsubscribe),
 
         // =========================================================================
         // Text Prediction API

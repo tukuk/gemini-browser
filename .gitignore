@@ -2,7 +2,11 @@
 /node_modules/
 /dist/
 /dist-electron/
-/build/
+/build/*
+!/build/icon.png
+!/build/icon.ico
+!/build/icon-mac-trayTemplate.png
+!/build/icon-mac-trayTemplate@2x.png
 /coverage/
 /release/
 
@@ -18,4 +22,3 @@
 /mediapipe-samples-web/
 /ml-drift/
 /model-explorer/
-/chromeos_16805.36.0_reven_recovery_stable-channel_RevenMPKeys-v11.bin

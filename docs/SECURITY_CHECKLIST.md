@@ -1,6 +1,6 @@
-# Security Release Checklist
+# Ruang Security Release Checklist
 
-Before cutting any release of Gemini Desktop, the release engineer must verify the following items to ensure the security and integrity of the application.
+Before cutting any Ruang release, verify the following items to ensure the security and integrity of the application.
 
 ## 📦 Dependency Audit
 
@@ -11,7 +11,8 @@ Before cutting any release of Gemini Desktop, the release engineer must verify t
 ## 🛡️ Code & Permissions
 
 - [ ] **Network Request Review**: Search for `net.request`, `axios`, `fetch`, or `XMLHttpRequest` in the codebase.
-    - [ ] Confirm no new domains are being contacted (only `google.com` and related).
+    - [ ] Confirm remote app services are limited to Google and GitHub Releases; preview HTTP is loopback-only.
+    - [ ] Document that user-started project processes can access the network with the user's permissions.
 - [ ] **Native Modules**: Confirm no new native Node modules have been added without explicit review.
 - [ ] **IPC Bridges**: Review any changes to `preload.ts` to ensure no sensitive Electron APIs are exposed to the renderer.
 

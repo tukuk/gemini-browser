@@ -1,8 +1,16 @@
 {
-    "name": "gemini-desktop",
-    "productName": "Gemini Desktop",
-    "description": "A desktop wrapper for Google Gemini with enhanced features",
+    "name": "ruang-browser",
+    "productName": "Ruang",
+    "description": "A privacy-focused browser workspace for Google Gemini and local projects",
     "author": "Ben Wendell <github@benwendell.com>",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/tukuk/gemini-browser.git"
+    },
+    "homepage": "https://github.com/tukuk/gemini-browser",
+    "bugs": {
+        "url": "https://github.com/tukuk/gemini-browser/issues"
+    },
     "private": true,
     "version": "0.12.1",
     "type": "module",
@@ -10,7 +18,7 @@
     "keywords": [
         "gemini",
         "google-gemini",
-        "desktop-client",
+        "browser-client",
         "electron",
         "ai",
         "artificial-intelligence",
@@ -28,6 +36,7 @@
         "lint": "eslint .",
         "format": "prettier --write .",
         "preview": "vite preview",
+        "icons:generate": "node scripts/generate-brand-icons.cjs",
         "electron:dev": "npm run build:electron && concurrently --kill-others \"npm run dev\" \"wait-on http://localhost:1420 && node scripts/electron-launch.cjs\"",
         "electron:build": "npm run build && npm run build:electron && electron-builder --config config/electron-builder.config.cjs",
         "dist:mac-x64": "electron-builder --mac --x64 --publish never --config config/electron-builder.config.cjs",

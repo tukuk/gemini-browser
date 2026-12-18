@@ -5,6 +5,7 @@ import { useUpdateToast } from '../../context/UpdateToastContext';
 import type { TitlebarConfig } from '../../types';
 import { TITLEBAR_TEST_IDS } from '../../utils/testIds';
 import { isMacOS } from '../../utils/platform';
+import { APP_NAME } from '../../../shared/constants/app';
 import icon from '@/assets/icon.png';
 import './titlebar.css';
 
@@ -12,7 +13,7 @@ import './titlebar.css';
  * Default titlebar configuration
  */
 const defaultConfig: TitlebarConfig = {
-    title: 'Gemini Desktop',
+    title: APP_NAME,
     showIcon: true,
 };
 
@@ -68,7 +69,7 @@ export function Titlebar({ config = {} }: TitlebarProps) {
                         {/* Placeholder for app icon - can be customized later */}
                         <img
                             src={icon}
-                            alt="App Icon"
+                            alt="Ruang logo"
                             style={{ width: 16, height: 16 }}
                             data-testid={TITLEBAR_TEST_IDS.APP_ICON}
                         />

@@ -19,6 +19,7 @@ import { windowAPI } from './api/window';
 import { zoomAPI } from './api/zoom';
 import { smartEnterAPI } from './api/smartEnter';
 import { workspaceAPI } from './api/workspace';
+import { pluginAPI } from './api/plugin';
 
 const electronAPI: ElectronAPI = {
     ...windowAPI,
@@ -39,6 +40,7 @@ const electronAPI: ElectronAPI = {
     ...exportAPI,
     ...smartEnterAPI,
     ...workspaceAPI,
+    ...pluginAPI,
 };
 
 contextBridge.exposeInMainWorld('electronAPI', electronAPI);

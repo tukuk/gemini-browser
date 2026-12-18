@@ -1,20 +1,18 @@
-# Gemini Desktop — Native, Private AI Experience
+# Ruang — A Private Desktop Workspace
 
 > [!IMPORTANT]
-> **Project status: on hiatus — not actively maintained** (July 2026). The app continues to work and all [releases](https://github.com/bwendell/gemini-desktop/releases) remain available, but issues and PRs may go unanswered and no new development is planned for now. Details in the [status announcement](https://github.com/bwendell/gemini-desktop/issues/389) — maintainer volunteers welcome.
+> **Development in progress.** Release packages will be published after the project is ready.
 
 <div align="center">
 
-[![Project Status: Inactive](https://www.repostatus.org/badges/latest/inactive.svg)](https://www.repostatus.org/#inactive)
-[![GitHub release](https://img.shields.io/github/v/release/bwendell/gemini-desktop?style=flat-square)](https://github.com/bwendell/gemini-desktop/releases)
-[![GitHub last commit](https://img.shields.io/github/last-commit/bwendell/gemini-desktop?style=flat-square)](https://github.com/bwendell/gemini-desktop/commits/main)
-[![Platform](<https://img.shields.io/badge/platform-Windows%20(x64%2C%20ARM64)%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square>)](https://github.com/bwendell/gemini-desktop/releases)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/bwendell/gemini-desktop/badge)](https://securityscorecards.dev/viewer/?uri=github.com/bwendell/gemini-desktop)
-[![CodeQL](https://img.shields.io/badge/CodeQL-enabled-brightgreen?logo=github)](https://github.com/bwendell/gemini-desktop/security/code-scanning)
+[![GitHub release](https://img.shields.io/github/v/release/tukuk/gemini-browser?style=flat-square)](https://github.com/tukuk/gemini-browser/releases)
+[![GitHub last commit](https://img.shields.io/github/last-commit/tukuk/gemini-browser?style=flat-square)](https://github.com/tukuk/gemini-browser/commits/main)
+[![Platform](<https://img.shields.io/badge/platform-Windows%20(x64%2C%20ARM64)%20%7C%20macOS%20%7C%20Linux-lightgrey?style=flat-square>)](https://github.com/tukuk/gemini-browser)
+[![CodeQL](https://img.shields.io/badge/CodeQL-enabled-brightgreen?logo=github)](https://github.com/tukuk/gemini-browser/security/code-scanning)
 
 </div>
 
-> **Gemini, but better.** A privacy-first desktop client for Google Gemini with native controls, global hotkeys, and zero telemetry.
+> An independent browser workspace for Google Gemini and local code projects, with no telemetry.
 
 <p align="center">
   <a href="#-feature-highlights">Feature Highlights</a> •
@@ -28,11 +26,11 @@
 
 <div align="center">
 
-![Gemini Desktop Main Window Interface](docs/assets/main_window.png)
+<img src="public/icon.png" alt="Ruang logo" width="160" />
 
 </div>
 
-## ✨ Why Gemini Desktop
+## ✨ Why Ruang
 
 - **Desktop-native workflow**: Use Gemini in a dedicated app window instead of a browser tab.
 - **Fast keyboard control**: Trigger Quick Chat, hide/restore the app, and stay in flow.
@@ -47,47 +45,26 @@
 - **Response notifications** — get notified when Gemini finishes while the app is unfocused.
 - **Always On Top** — keep Gemini visible above other windows when multitasking.
 - **Projects & Tools panel** — open LiteRT, MediaPipe, Model Explorer, Google Antigravity, and the ChromeOS recovery guide directly from the Gemini view or the app menu.
-- **Code Workspace** — browse, create, and edit project files with syntax highlighting and multiple open file tabs, without leaving Gemini Desktop.
+- **Code Workspace** — browse, create, and edit project files with syntax highlighting and multiple open file tabs.
+- **Project tasks** — run scripts declared in the selected project's `package.json`, see output, and stop a running task.
+- **Project terminal** — run a command in the selected folder; interactive TTY programs are not supported.
+- **Local preview** — preview HTTP servers on loopback addresses in a sandboxed frame.
+- **Preview debugging** — open Chromium DevTools on demand for the local preview; they never open automatically.
 
-The Code Workspace edits regular UTF-8 text files up to 1 MB; it does not run code or provide a terminal. Open tabs keep unsaved drafts while you switch files, and project access stays local and limited to the folder selected in the workspace.
+Workspace access starts only after you select a folder. The editor handles regular UTF-8 text files up to 1 MB, and open tabs keep unsaved drafts while switching files. Project scripts and terminal commands run as your operating-system user; only run commands from projects you trust. They may access files outside the selected folder or use the network, depending on the command.
 
 ## 📥 Installation
 
-Download the latest release for your platform from [GitHub Releases](https://github.com/bwendell/gemini-desktop/releases).
-
-### Windows
-
-- **Windows (x64):** `Gemini-Desktop-x.x.x-x64-installer.exe`
-- **Windows (ARM64):** `Gemini-Desktop-x.x.x-arm64-installer.exe`
-
-### macOS
-
-- **Apple Silicon (M1/M2/M3)**: `Gemini-Desktop-x.x.x-arm64.dmg`
-- **Intel**: `Gemini-Desktop-x.x.x-x64.dmg`
-
-> ⚠️ The app is not code-signed yet. On first launch, remove quarantine:
->
-> ```bash
-> xattr -rd com.apple.quarantine "/Applications/Gemini Desktop.app"
-> ```
-
-### Linux
-
-- **AppImage**: `Gemini-Desktop-x.x.x-x64.AppImage`
-- **Debian/Ubuntu**: `Gemini-Desktop-x.x.x-x64.deb`
+Release packages are not published yet. To run Ruang from source:
 
 ```bash
-# AppImage
-chmod +x "Gemini-Desktop-x.x.x-x64.AppImage"
-./"Gemini-Desktop-x.x.x-x64.AppImage"
-
-# Debian/Ubuntu
-sudo dpkg -i "Gemini-Desktop-x.x.x-x64.deb"
+npm install
+npm start
 ```
 
 ## 🔒 Privacy & Security
 
-Gemini Desktop has **no telemetry** and only connects to Google domains for Gemini access.
+Ruang has **no telemetry**. The app connects to Google for Gemini and GitHub Releases for update checks. User-started project tasks and terminal commands run with your permissions and may make their own network requests.
 Authentication is handled by Google, and sessions are stored using Chromium's standard local mechanisms.
 For full details, read the [Transparency Report](docs/TRANSPARENCY.md), [Privacy Policy](docs/PRIVACY.md), and [Security Policy](docs/SECURITY.md).
 
@@ -101,9 +78,9 @@ For full details, read the [Transparency Report](docs/TRANSPARENCY.md), [Privacy
 
 ## 🗺️ What's Next
 
-- Continue improving desktop-native quality and reliability across Windows, macOS, and Linux.
-- Expand productivity workflows around Quick Chat, startup behavior, and window controls.
-- Keep strengthening test quality and release confidence for faster, safer updates.
+- Add a dedicated IDE debugger and interactive terminal support.
+- Improve preview-server lifecycle management and developer workflows.
+- Continue improving browser-native quality and reliability across Windows, macOS, and Linux.
 
 See detailed shipped history and planning in [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -114,9 +91,10 @@ Contributions are welcome. For setup, standards, and workflow expectations, see 
 ## ⚖️ Legal
 
 This is an unofficial, open-source project and is **not** affiliated with Google LLC.
+Ruang uses its own app name and logo; it does not represent or imply endorsement by Google.
 **Gemini** and **Google** are registered trademarks of Google LLC.
 Use this software at your own risk; it is provided "as is" without any warranty. See [docs/DISCLAIMER.md](docs/DISCLAIMER.md) for full terms, including user responsibility and warranty disclaimers.
 
 ## 📄 License
 
-[MIT](LICENSE) © [Ben Wendell](https://github.com/bwendell)
+[MIT](LICENSE) © Ben Wendell

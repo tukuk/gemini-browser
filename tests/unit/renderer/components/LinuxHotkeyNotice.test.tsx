@@ -99,7 +99,7 @@ describe('LinuxHotkeyNotice', () => {
             const successStatus: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27.0',
                     portalAvailable: true,
                     portalMethod: 'chromium-flag',
@@ -129,7 +129,7 @@ describe('LinuxHotkeyNotice', () => {
             const partialFailureStatus: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27.0',
                     portalAvailable: true,
                     portalMethod: 'chromium-flag',
@@ -165,7 +165,7 @@ describe('LinuxHotkeyNotice', () => {
             const multipleFailuresStatus: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27.0',
                     portalAvailable: true,
                     portalMethod: 'chromium-flag',
@@ -210,7 +210,7 @@ describe('LinuxHotkeyNotice', () => {
             await waitFor(
                 () => {
                     expect(mockShowWarning).toHaveBeenCalledWith(
-                        'Global shortcuts are not available on KDE Plasma. Portal registration is unavailable because the desktop environment is unsupported or no Wayland session bus was detected.',
+                        'Global shortcuts are not available on KDE Plasma. Portal registration is unavailable because the browser environment is unsupported or no Wayland session bus was detected.',
                         expect.objectContaining({
                             id: 'linux-hotkey-notice',
                             title: 'Global Hotkeys Disabled',
@@ -226,7 +226,7 @@ describe('LinuxHotkeyNotice', () => {
             const status: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'unknown',
+                    browserEnvironment: 'unknown',
                     deVersion: null,
                     portalAvailable: false,
                     portalMethod: 'none',
@@ -243,7 +243,7 @@ describe('LinuxHotkeyNotice', () => {
             await waitFor(
                 () => {
                     expect(mockShowWarning).toHaveBeenCalledWith(
-                        'Global shortcuts are not available. Portal registration is unavailable because the desktop environment is unsupported or no Wayland session bus was detected.',
+                        'Global shortcuts are not available. Portal registration is unavailable because the browser environment is unsupported or no Wayland session bus was detected.',
                         expect.objectContaining({
                             id: 'linux-hotkey-notice',
                             title: 'Global Hotkeys Disabled',
@@ -301,7 +301,7 @@ describe('LinuxHotkeyNotice', () => {
             );
         });
 
-        it('should show generic warning for unknown desktop environment', async () => {
+        it('should show generic warning for unknown browser environment', async () => {
             const noPortalStatus = buildStatusFromPreset('linuxWaylandUnknown', false);
 
             const win = globalThis.window as any;
@@ -398,11 +398,11 @@ describe('LinuxHotkeyNotice', () => {
             ['sway', 'Sway'],
             ['cosmic', 'COSMIC'],
             ['deepin', 'Deepin'],
-        ] as const)('should show %s display name in warning message', async (desktopEnvironment, displayName) => {
+        ] as const)('should show %s display name in warning message', async (browserEnvironment, displayName) => {
             const status: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment,
+                    browserEnvironment,
                     deVersion: null,
                     portalAvailable: true,
                     portalMethod: 'none',
@@ -441,7 +441,7 @@ describe('LinuxHotkeyNotice', () => {
             const x11Status: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: false,
-                    desktopEnvironment: 'unknown',
+                    browserEnvironment: 'unknown',
                     deVersion: null,
                     portalAvailable: false,
                     portalMethod: 'none',
@@ -520,7 +520,7 @@ describe('LinuxHotkeyNotice', () => {
             const noPortalStatus: PlatformHotkeyStatus = {
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'unknown',
+                    browserEnvironment: 'unknown',
                     deVersion: null,
                     portalAvailable: false,
                     portalMethod: 'none',

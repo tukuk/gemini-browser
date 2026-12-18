@@ -80,7 +80,7 @@ describe('WindowManager ↔ TrayManager ↔ MenuManager State Coordination', () 
                 expect(mainWindow.isVisible()).toBe(false);
                 expect(mainWindow.isDestroyed()).toBe(false);
 
-                expect(trayManager.getToolTip()).toBe('Gemini Desktop');
+                expect(trayManager.getToolTip()).toBe('Ruang');
 
                 (tray as any).simulateClick();
 
@@ -276,14 +276,14 @@ describe('WindowManager ↔ TrayManager ↔ MenuManager State Coordination', () 
             it('should maintain consistent tooltip state', () => {
                 const tray = trayManager.createTray();
 
-                expect(trayManager.getToolTip()).toBe('Gemini Desktop');
-                expect((tray as any).getTooltip()).toBe('Gemini Desktop');
+                expect(trayManager.getToolTip()).toBe('Ruang');
+                expect((tray as any).getTooltip()).toBe('Ruang');
 
                 trayManager.setUpdateTooltip('2.0.0');
-                expect(trayManager.getToolTip()).toBe('Gemini Desktop - Update v2.0.0 available');
+                expect(trayManager.getToolTip()).toBe('Ruang - Update v2.0.0 available');
 
                 trayManager.clearUpdateTooltip();
-                expect(trayManager.getToolTip()).toBe('Gemini Desktop');
+                expect(trayManager.getToolTip()).toBe('Ruang');
             });
 
             it('should handle tooltip updates without tray crash', () => {

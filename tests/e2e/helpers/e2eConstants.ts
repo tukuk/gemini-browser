@@ -1,5 +1,5 @@
 /**
- * E2E Test Constants for Gemini Desktop.
+ * E2E Test Constants for Ruang.
  *
  * Centralizes all selectors, domains, and configuration values used in E2E tests.
  * This makes the tests maintainable if Gemini's DOM structure changes.

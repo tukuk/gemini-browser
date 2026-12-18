@@ -35,6 +35,8 @@ For async initialization and subscriptions, use `AbortController` to prevent sta
     - Pattern aligns to preload `get → set → onChange` APIs.
 - Workspace UI: `src/renderer/components/workspace/Workspace.tsx`
     - Keeps editor and project navigation state local, confirms before discarding edits, and saves through `window.electronAPI`.
+    - Its project explorer supports filtering and collapsible folders; keep project access within the scoped workspace bridge.
+    - `WorkspaceToolsPanel.tsx` provides user-started package scripts, a workspace terminal, and loopback-only sandboxed previews through that bridge.
 
 ## Common Mistakes
 

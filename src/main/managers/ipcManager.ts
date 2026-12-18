@@ -29,6 +29,7 @@ import {
     TabStateIpcHandler,
     SmartEnterIpcHandler,
     WorkspaceIpcHandler,
+    PluginIpcHandler,
     IpcHandlerDependencies,
 } from './ipc/index';
 import SettingsStore from '../store';
@@ -202,6 +203,7 @@ export default class IpcManager {
             this.tabStateHandler,
             new SmartEnterIpcHandler(handlerDeps),
             new WorkspaceIpcHandler(handlerDeps),
+            new PluginIpcHandler(handlerDeps),
         ];
 
         this.logger.log('Initialized');

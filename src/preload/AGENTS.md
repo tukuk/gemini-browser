@@ -31,7 +31,7 @@ Treat this get/set/onChange shape as the template for new bridge APIs.
 - Never expose raw `ipcRenderer.on` directly; always wrap and strip event object
 - Keep surface area minimal to what renderer needs
 - Keep preload API modules and shared channel constants aligned by importing channels from `src/shared/constants/ipc-channels.ts`
-- Workspace methods expose only project-relative file operations; never expose `fs`, absolute roots, or arbitrary shell commands.
+- Workspace methods expose only scoped operations; terminal input is one validated line sent to a main-process shell started in the explicitly selected folder. Never expose `fs`, `child_process`, or absolute roots to renderer code.
 
 See `docs/ARCHITECTURE.md` (Security Model) and Electron context isolation/security docs for deeper background.
 

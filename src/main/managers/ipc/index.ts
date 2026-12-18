@@ -29,3 +29,4 @@ export { ExportIpcHandler } from './ExportIpcHandler';
 export { TabStateIpcHandler } from './TabStateIpcHandler';
 export { SmartEnterIpcHandler } from './SmartEnterIpcHandler';
 export { WorkspaceIpcHandler } from './WorkspaceIpcHandler';
+export { PluginIpcHandler } from './PluginIpcHandler';

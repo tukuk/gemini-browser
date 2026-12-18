@@ -98,7 +98,7 @@ export interface HotkeyManagerInitialSettings {
 // ============================================================================
 
 /**
- * Manages keyboard shortcuts for the Gemini Desktop application.
+ * Manages keyboard shortcuts for the Ruang application.
  *
  * ## Features
  * - Two-tier architecture: global hotkeys (globalShortcut) and application hotkeys (Menu)
@@ -491,7 +491,7 @@ export default class HotkeyManager {
             // X11 or unsupported Wayland DE — keep disabled
             logger.log('registerShortcuts() path: disabled');
             logger.warn(
-                `Global hotkeys disabled. Wayland: ${plan.waylandStatus.isWayland}, Portal: ${plan.waylandStatus.portalAvailable}, DE: ${plan.waylandStatus.desktopEnvironment}`
+                `Global hotkeys disabled. Wayland: ${plan.waylandStatus.isWayland}, Portal: ${plan.waylandStatus.portalAvailable}, DE: ${plan.waylandStatus.browserEnvironment}`
             );
             this._globalHotkeysEnabled = false;
             return;
@@ -564,7 +564,7 @@ export default class HotkeyManager {
         const shortcuts = enabledGlobalHotkeys.map((id) => ({
             id,
             accelerator: this._accelerators[id],
-            description: `Gemini Desktop: ${id}`,
+            description: `Ruang: ${id}`,
         }));
 
         const actionCallbacks = this._buildActionCallbacksMap(enabledGlobalHotkeys);

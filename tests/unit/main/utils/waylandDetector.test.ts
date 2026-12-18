@@ -2,7 +2,7 @@
  * Unit tests for WaylandDetector.
  *
  * This test suite validates the WaylandDetector module which detects Wayland session
- * status, desktop environment, and portal availability in the Electron main process.
+ * status, browser environment, and portal availability in the Electron main process.
  *
  * @module waylandDetector.test
  * @see WaylandDetector - The module being tested
@@ -329,7 +329,7 @@ describe('WaylandDetector', () => {
 
             expect(status).toEqual({
                 isWayland: true,
-                desktopEnvironment: 'kde',
+                browserEnvironment: 'kde',
                 deVersion: '6',
                 portalAvailable: true,
                 portalMethod: 'none',
@@ -345,7 +345,7 @@ describe('WaylandDetector', () => {
             const status = getWaylandStatus();
 
             expect(status.isWayland).toBe(true);
-            expect(status.desktopEnvironment).toBe('gnome');
+            expect(status.browserEnvironment).toBe('gnome');
             expect(status.portalAvailable).toBe(true);
             expect(status.portalMethod).toBe('none');
         });
@@ -371,7 +371,7 @@ describe('WaylandDetector', () => {
             const status = getWaylandStatus();
 
             expect(status.isWayland).toBe(true);
-            expect(status.desktopEnvironment).toBe('kde');
+            expect(status.browserEnvironment).toBe('kde');
             expect(status.deVersion).toBe('4');
             expect(status.portalAvailable).toBe(true);
         });
@@ -385,7 +385,7 @@ describe('WaylandDetector', () => {
             const status = getWaylandStatus();
 
             expect(status.isWayland).toBe(true);
-            expect(status.desktopEnvironment).toBe('kde');
+            expect(status.browserEnvironment).toBe('kde');
             expect(status.deVersion).toBeNull();
             expect(status.portalAvailable).toBe(true);
         });
@@ -398,7 +398,7 @@ describe('WaylandDetector', () => {
             const status = getWaylandStatus();
 
             expect(status.isWayland).toBe(true);
-            expect(status.desktopEnvironment).toBe('unknown');
+            expect(status.browserEnvironment).toBe('unknown');
             expect(status.deVersion).toBeNull();
             expect(status.portalAvailable).toBe(false);
         });
@@ -413,7 +413,7 @@ describe('WaylandDetector', () => {
             const status = getWaylandStatus();
 
             expect(status.isWayland).toBe(true);
-            expect(status.desktopEnvironment).toBe('kde');
+            expect(status.browserEnvironment).toBe('kde');
             expect(status.deVersion).toBe('6');
             expect(status.portalAvailable).toBe(false);
         });
@@ -440,7 +440,7 @@ describe('WaylandDetector', () => {
 
             expect(status).toEqual({
                 isWayland: false,
-                desktopEnvironment: 'unknown',
+                browserEnvironment: 'unknown',
                 deVersion: null,
                 portalAvailable: false,
                 portalMethod: 'none',

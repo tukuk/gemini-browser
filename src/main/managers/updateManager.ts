@@ -28,6 +28,7 @@ import { WindowsAdapter } from '../platform/adapters/WindowsAdapter';
 import type BadgeManager from './badgeManager';
 import type TrayManager from './trayManager';
 import { IPC_CHANNELS } from '../../shared/constants/ipc-channels';
+import { GITHUB_REPO_API_URL } from '../../shared/constants/urls';
 const logger = createLogger('[UpdateManager]');
 
 // Re-export UpdateInfo for use in other modules
@@ -695,8 +696,8 @@ export default class UpdateManager {
     }
 
     private async checkGitHubForLatestRelease(): Promise<UpdateInfo | null> {
-        const response = await net.fetch('https://api.github.com/repos/bwendell/gemini-desktop/releases/latest', {
-            headers: { 'User-Agent': 'gemini-desktop-updater' },
+        const response = await net.fetch(`${GITHUB_REPO_API_URL}/releases/latest`, {
+            headers: { 'User-Agent': 'ruang-browser-updater' },
         });
 
         if (!response.ok) {

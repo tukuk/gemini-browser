@@ -20,7 +20,7 @@ export type MockPlatformAdapter = {
 
 const DEFAULT_WAYLAND_STATUS: WaylandStatus = {
     isWayland: false,
-    desktopEnvironment: 'unknown',
+    browserEnvironment: 'unknown',
     deVersion: null,
     portalAvailable: false,
     portalMethod: 'none',
@@ -91,7 +91,7 @@ export const platformAdapterPresets = {
     linuxWayland: (): MockPlatformAdapter => {
         const waylandStatus: WaylandStatus = {
             isWayland: true,
-            desktopEnvironment: 'kde',
+            browserEnvironment: 'kde',
             deVersion: '5.27',
             portalAvailable: true,
             portalMethod: 'dbus-direct',
@@ -117,7 +117,7 @@ export const platformAdapterPresets = {
     linuxWaylandGnome: (): MockPlatformAdapter => {
         const waylandStatus: WaylandStatus = {
             isWayland: true,
-            desktopEnvironment: 'gnome',
+            browserEnvironment: 'gnome',
             deVersion: null,
             portalAvailable: true,
             portalMethod: 'dbus-direct',
@@ -142,7 +142,7 @@ export const platformAdapterPresets = {
     linuxWaylandHyprland: (): MockPlatformAdapter => {
         const waylandStatus: WaylandStatus = {
             isWayland: true,
-            desktopEnvironment: 'hyprland',
+            browserEnvironment: 'hyprland',
             deVersion: null,
             portalAvailable: true,
             portalMethod: 'dbus-direct',
@@ -167,7 +167,7 @@ export const platformAdapterPresets = {
     linuxWaylandUnknown: (): MockPlatformAdapter => {
         const waylandStatus: WaylandStatus = {
             isWayland: true,
-            desktopEnvironment: 'unknown',
+            browserEnvironment: 'unknown',
             deVersion: null,
             portalAvailable: true,
             portalMethod: 'dbus-direct',
@@ -192,7 +192,7 @@ export const platformAdapterPresets = {
     linuxWaylandNoPortal: (): MockPlatformAdapter => {
         const waylandStatus: WaylandStatus = {
             isWayland: true,
-            desktopEnvironment: 'kde',
+            browserEnvironment: 'kde',
             deVersion: '5.27',
             portalAvailable: false,
             portalMethod: 'none',

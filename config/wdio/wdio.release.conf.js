@@ -21,39 +21,32 @@ function getReleaseBinaryPath() {
         case 'win32':
             binaryPath =
                 process.arch === 'arm64'
-                    ? path.join(releaseDir, 'win-arm64-unpacked', 'Gemini Desktop.exe')
-                    : path.join(releaseDir, 'win-unpacked', 'Gemini Desktop.exe');
+                    ? path.join(releaseDir, 'win-arm64-unpacked', 'Ruang.exe')
+                    : path.join(releaseDir, 'win-unpacked', 'Ruang.exe');
             if (!fs.existsSync(binaryPath)) {
                 binaryPath = path.join(
                     releaseDir,
                     process.arch === 'arm64' ? 'win-unpacked' : 'win-arm64-unpacked',
-                    'Gemini Desktop.exe'
+                    'Ruang.exe'
                 );
             }
             break;
         case 'darwin':
-            binaryPath = path.join(releaseDir, 'mac', 'Gemini Desktop.app', 'Contents', 'MacOS', 'Gemini Desktop');
+            binaryPath = path.join(releaseDir, 'mac', 'Ruang.app', 'Contents', 'MacOS', 'Ruang');
             if (!fs.existsSync(binaryPath)) {
-                binaryPath = path.join(
-                    releaseDir,
-                    'mac-arm64',
-                    'Gemini Desktop.app',
-                    'Contents',
-                    'MacOS',
-                    'Gemini Desktop'
-                );
+                binaryPath = path.join(releaseDir, 'mac-arm64', 'Ruang.app', 'Contents', 'MacOS', 'Ruang');
             }
             break;
         case 'linux':
             binaryPath =
                 process.arch === 'arm64'
-                    ? path.join(releaseDir, 'linux-arm64-unpacked', 'gemini-desktop')
-                    : path.join(releaseDir, 'linux-unpacked', 'gemini-desktop');
+                    ? path.join(releaseDir, 'linux-arm64-unpacked', 'ruang-browser')
+                    : path.join(releaseDir, 'linux-unpacked', 'ruang-browser');
             if (!fs.existsSync(binaryPath)) {
                 binaryPath = path.join(
                     releaseDir,
                     process.arch === 'arm64' ? 'linux-unpacked' : 'linux-arm64-unpacked',
-                    'gemini-desktop'
+                    'ruang-browser'
                 );
             }
             break;

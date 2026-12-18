@@ -12,7 +12,7 @@ import type { PlatformAdapter } from '../../../src/main/platform/PlatformAdapter
 // Mock electron
 vi.mock('electron', () => ({
     app: {
-        name: 'Gemini Desktop',
+        name: 'Ruang',
         on: vi.fn(),
         getVersion: vi.fn().mockReturnValue('1.0.0'),
     },
@@ -110,7 +110,7 @@ describe('MenuManager', () => {
 
             const buildCall = (Menu.buildFromTemplate as any).mock.calls[0][0];
             expect(buildCall.length).toBe(6);
-            expect(buildCall[0].label).toBe('Gemini Desktop');
+            expect(buildCall[0].label).toBe('Ruang');
         });
 
         it('does not include App menu on Windows', () => {
@@ -171,8 +171,8 @@ describe('MenuManager', () => {
             setPlatform('darwin');
             menuManager.buildMenu();
             const template = (Menu.buildFromTemplate as any).mock.calls[0][0];
-            const appMenu = findMenuItem(template, 'Gemini Desktop');
-            const aboutItem = findSubmenuItem(appMenu, 'About Gemini Desktop');
+            const appMenu = findMenuItem(template, 'Ruang');
+            const aboutItem = findSubmenuItem(appMenu, 'About Ruang');
 
             expect(aboutItem).toBeTruthy();
             aboutItem.click();
@@ -183,7 +183,7 @@ describe('MenuManager', () => {
             setPlatform('darwin');
             menuManager.buildMenu();
             const template = (Menu.buildFromTemplate as any).mock.calls[0][0];
-            const appMenu = findMenuItem(template, 'Gemini Desktop');
+            const appMenu = findMenuItem(template, 'Ruang');
             const settingsItem = findSubmenuItem(appMenu, 'Settings...');
 
             expect(settingsItem).toBeTruthy();
@@ -249,7 +249,7 @@ describe('MenuManager', () => {
             // Verify dock menu structure
             expect(Array.isArray(dockMenuTemplate)).toBe(true);
             const labels = dockMenuTemplate.map((item: any) => item.label);
-            expect(labels).toContain('Show Gemini');
+            expect(labels).toContain('Show Ruang');
             expect(labels).toContain('Settings');
         });
 
@@ -358,7 +358,7 @@ describe('MenuManager', () => {
             const helpMenu = findMenuItem(template, 'Help');
 
             const submenuItems = helpMenu?.submenu ?? [];
-            const aboutIndex = submenuItems.findIndex((item: any) => item.label === 'About Gemini Desktop');
+            const aboutIndex = submenuItems.findIndex((item: any) => item.label === 'About Ruang');
             const releaseNotesIndex = submenuItems.findIndex((item: any) => item.label === 'Release Notes');
             const reportIndex = submenuItems.findIndex((item: any) => item.label === 'Report an Issue');
 
@@ -384,7 +384,7 @@ describe('MenuManager', () => {
             menuManager.buildMenu();
             const template = (Menu.buildFromTemplate as any).mock.calls[0][0];
             const helpMenu = findMenuItem(template, 'Help');
-            const aboutItem = findSubmenuItem(helpMenu, 'About Gemini Desktop');
+            const aboutItem = findSubmenuItem(helpMenu, 'About Ruang');
 
             expect(aboutItem).toBeTruthy();
             aboutItem.click();
@@ -636,7 +636,7 @@ describe('MenuManager', () => {
     });
 
     describe('Dock Menu Click Handlers', () => {
-        it('Show Gemini calls restoreFromTray', async () => {
+        it('Show Ruang calls restoreFromTray', async () => {
             setPlatform('darwin');
             const { Menu: MenuModule, app } = await import('electron');
             (app as any).dock = { setMenu: vi.fn() };
@@ -647,7 +647,7 @@ describe('MenuManager', () => {
             // Find dock menu template (last buildFromTemplate call on macOS)
             const allCalls = (MenuModule.buildFromTemplate as any).mock.calls;
             const dockMenuTemplate = allCalls[allCalls.length - 1][0];
-            const showItem = dockMenuTemplate.find((item: any) => item.label === 'Show Gemini');
+            const showItem = dockMenuTemplate.find((item: any) => item.label === 'Show Ruang');
 
             showItem.click();
             expect(mockWindowManager.restoreFromTray).toHaveBeenCalled();

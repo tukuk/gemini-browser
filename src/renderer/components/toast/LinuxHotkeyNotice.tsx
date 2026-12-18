@@ -93,7 +93,7 @@ export function LinuxHotkeyNotice() {
             // Hotkeys not enabled — show appropriate message
             const waylandStatus = status?.waylandStatus;
             const failures = status?.registrationResults.filter((result) => !result.success) ?? [];
-            const deName = waylandStatus ? getDisplayName(waylandStatus.desktopEnvironment) : null;
+            const deName = waylandStatus ? getDisplayName(waylandStatus.browserEnvironment) : null;
 
             let message: string;
 
@@ -115,8 +115,8 @@ export function LinuxHotkeyNotice() {
             } else if (waylandStatus?.isWayland) {
                 if (!waylandStatus.portalAvailable) {
                     message = deName
-                        ? `Global shortcuts are not available on ${deName}. Portal registration is unavailable because the desktop environment is unsupported or no Wayland session bus was detected.`
-                        : 'Global shortcuts are not available. Portal registration is unavailable because the desktop environment is unsupported or no Wayland session bus was detected.';
+                        ? `Global shortcuts are not available on ${deName}. Portal registration is unavailable because the browser environment is unsupported or no Wayland session bus was detected.`
+                        : 'Global shortcuts are not available. Portal registration is unavailable because the browser environment is unsupported or no Wayland session bus was detected.';
                 } else {
                     message = deName
                         ? `Global shortcuts are currently disabled on ${deName}. Enable them in Settings to register shortcuts.`

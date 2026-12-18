@@ -222,9 +222,9 @@ describe('Release Build: Code Signing', () => {
         });
 
         if (isLinuxSync()) {
-            expect(metadata.name).toMatch(/^(Gemini Desktop|gemini-desktop)$/);
+            expect(metadata.name).toBe('Ruang');
         } else {
-            expect(metadata.name).toBe('Gemini Desktop');
+            expect(metadata.name).toBe('Ruang');
         }
         expect(metadata.version).toMatch(/^\d+\.\d+\.\d+/);
     });

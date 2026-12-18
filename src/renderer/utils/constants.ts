@@ -7,10 +7,9 @@
 // External URLs
 // =========================================================================
 
-/**
- * GitHub repository base URL.
- */
-export const GITHUB_REPO_URL = 'https://github.com/bwendell/gemini-desktop' as const;
+import { GITHUB_REPO_URL } from '../../shared/constants/urls';
+
+export { GITHUB_REPO_URL };
 
 /**
  * GitHub license file URL.

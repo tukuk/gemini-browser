@@ -24,7 +24,7 @@ Mock Electron APIs via `vi.mock('electron', ...)`.
 Prefer shared mock factories and harness helpers from `tests/helpers/`.
 For the canonical mock catalog, read `tests/helpers/README.md`.
 Renderer tests mock the Electron package in `tests/unit/renderer/test/setup.ts` and should exercise `window.electronAPI` through its shared renderer mock.
-The shared `ElectronAPI` mock includes the scoped workspace methods; workspace IPC tests should verify main-window authorization and filesystem path boundaries.
+The shared `ElectronAPI` mock includes the scoped workspace methods; workspace IPC tests should verify main-window authorization, filesystem boundaries, process lifecycle, task output routing, and loopback preview validation.
 
 ## Test Structure Pattern
 

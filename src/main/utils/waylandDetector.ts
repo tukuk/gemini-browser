@@ -12,12 +12,12 @@ export function detectWaylandSession(): boolean {
 }
 
 export function detectDesktopEnvironment(): DesktopEnvironment {
-    const desktopEnv = process.env.XDG_CURRENT_DESKTOP;
-    if (!desktopEnv) {
+    const browserEnv = process.env.XDG_CURRENT_DESKTOP;
+    if (!browserEnv) {
         return 'unknown';
     }
 
-    const parts = desktopEnv.split(':');
+    const parts = browserEnv.split(':');
     for (const part of parts) {
         const normalized = part.toLowerCase();
         if (normalized === 'kde') {
@@ -71,15 +71,15 @@ export function isSupportedDE(de: DesktopEnvironment, _version: string | null): 
 
 export function getWaylandStatus(): WaylandStatus {
     const isWayland = detectWaylandSession();
-    const desktopEnvironment = detectDesktopEnvironment();
-    const deVersion = detectDEVersion(desktopEnvironment);
+    const browserEnvironment = detectDesktopEnvironment();
+    const deVersion = detectDEVersion(browserEnvironment);
     const hasSessionBus = Boolean(process.env.DBUS_SESSION_BUS_ADDRESS || process.env.XDG_RUNTIME_DIR);
-    const portalAvailable = isWayland && isSupportedDE(desktopEnvironment, deVersion) && hasSessionBus;
+    const portalAvailable = isWayland && isSupportedDE(browserEnvironment, deVersion) && hasSessionBus;
     const portalMethod: PortalMethod = 'none';
 
     const status: WaylandStatus = {
         isWayland,
-        desktopEnvironment,
+        browserEnvironment,
         deVersion,
         portalAvailable,
         portalMethod,

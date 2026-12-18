@@ -18,6 +18,7 @@ import { memo } from 'react';
 import { useWindowControls } from '../../hooks/useWindowControls';
 import { TITLEBAR_TEST_IDS } from '../../utils/testIds';
 import { isMacOS } from '../../utils/platform';
+import { APP_NAME } from '../../../shared/constants/app';
 import icon from '@/assets/icon.png';
 import './options-window.css';
 
@@ -46,7 +47,7 @@ export const OptionsWindowTitlebar = memo(function OptionsWindowTitlebar({
             <div className="options-titlebar-icon">
                 <img
                     src={icon}
-                    alt="App Icon"
+                    alt={`${APP_NAME} logo`}
                     data-testid={TITLEBAR_TEST_IDS.APP_ICON}
                     style={{ width: 16, height: 16 }}
                 />

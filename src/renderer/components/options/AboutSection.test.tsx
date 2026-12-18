@@ -8,13 +8,13 @@ declare const __APP_VERSION__: string;
 describe('AboutSection', () => {
     it('renders the title and version', () => {
         render(<AboutSection />);
-        expect(screen.getByText('Gemini Desktop')).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Ruang' })).toBeInTheDocument();
         expect(screen.getByTestId('about-version')).toHaveTextContent(`Version ${__APP_VERSION__}`);
     });
 
     it('renders the legal disclaimer', () => {
         render(<AboutSection />);
-        expect(screen.getByTestId('about-disclaimer')).toHaveTextContent(/unofficial/i);
+        expect(screen.getByTestId('about-disclaimer')).toHaveTextContent(/independent/i);
         expect(screen.getByTestId('about-disclaimer')).toHaveTextContent(/NOT affiliated/);
     });
 

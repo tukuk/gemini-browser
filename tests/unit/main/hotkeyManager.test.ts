@@ -55,7 +55,7 @@ const mockAdapterState = vi.hoisted(() => ({
         mode: 'native' as 'native' | 'disabled' | 'wayland-dbus',
         waylandStatus: {
             isWayland: false,
-            desktopEnvironment: 'unknown',
+            browserEnvironment: 'unknown',
             deVersion: null,
             portalAvailable: false,
             portalMethod: 'none',
@@ -913,7 +913,7 @@ describe('HotkeyManager', () => {
                 mode: 'disabled',
                 waylandStatus: {
                     isWayland: false,
-                    desktopEnvironment: 'unknown',
+                    browserEnvironment: 'unknown',
                     deVersion: null,
                     portalAvailable: false,
                     portalMethod: 'none',
@@ -928,7 +928,7 @@ describe('HotkeyManager', () => {
                 mode: 'native',
                 waylandStatus: {
                     isWayland: false,
-                    desktopEnvironment: 'unknown',
+                    browserEnvironment: 'unknown',
                     deVersion: null,
                     portalAvailable: false,
                     portalMethod: 'none',
@@ -942,7 +942,7 @@ describe('HotkeyManager', () => {
                 mode: 'disabled',
                 waylandStatus: {
                     isWayland: false,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27',
                     portalAvailable: false,
                     portalMethod: 'none',
@@ -960,7 +960,7 @@ describe('HotkeyManager', () => {
                 mode: 'disabled',
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'unknown',
+                    browserEnvironment: 'unknown',
                     deVersion: null,
                     portalAvailable: false,
                     portalMethod: 'none',
@@ -978,7 +978,7 @@ describe('HotkeyManager', () => {
                 mode: 'wayland-dbus',
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27',
                     portalAvailable: true,
                     portalMethod: 'none',
@@ -1006,7 +1006,7 @@ describe('HotkeyManager', () => {
                 mode: 'wayland-dbus',
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27',
                     portalAvailable: true,
                     portalMethod: 'none',
@@ -1042,7 +1042,7 @@ describe('HotkeyManager', () => {
                 mode: 'wayland-dbus',
                 waylandStatus: {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27',
                     portalAvailable: true,
                     portalMethod: 'none',
@@ -1067,7 +1067,7 @@ describe('HotkeyManager', () => {
             const createWaylandKdeStatus = (): WaylandStatus => {
                 const status: WaylandStatus = {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27',
                     portalAvailable: true,
                     portalMethod: 'none',
@@ -1218,7 +1218,7 @@ describe('HotkeyManager', () => {
                 waylandStatus: {
                     isWayland: false, // X11
                     portalAvailable: false,
-                    desktopEnvironment: 'unknown',
+                    browserEnvironment: 'unknown',
                     deVersion: null,
                     portalMethod: 'none',
                 },
@@ -1241,7 +1241,7 @@ describe('HotkeyManager', () => {
             const createWaylandKdeStatus = (): WaylandStatus => {
                 const status: WaylandStatus = {
                     isWayland: true,
-                    desktopEnvironment: 'kde',
+                    browserEnvironment: 'kde',
                     deVersion: '5.27',
                     portalAvailable: true,
                     portalMethod: 'none',
@@ -1295,7 +1295,7 @@ describe('HotkeyManager', () => {
 
                 // registerViaDBus throws (connection drop)
                 mockDbusFallback.registerViaDBus.mockRejectedValue(
-                    new Error('org.freedesktop.DBus.Error.NotConnected')
+                    new Error('org.freebrowser.DBus.Error.NotConnected')
                 );
 
                 hotkeyManager.registerShortcuts();

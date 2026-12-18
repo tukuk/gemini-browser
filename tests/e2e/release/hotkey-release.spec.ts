@@ -117,7 +117,7 @@ describe('Release Build: Platform Hotkey Status IPC', () => {
 
         expect(status.waylandStatus).toBeDefined();
         expect(typeof status.waylandStatus.isWayland).toBe('boolean');
-        expect(typeof status.waylandStatus.desktopEnvironment).toBe('string');
+        expect(typeof status.waylandStatus.browserEnvironment).toBe('string');
         expect(typeof status.waylandStatus.portalAvailable).toBe('boolean');
         expect(typeof status.waylandStatus.portalMethod).toBe('string');
         expect(typeof status.globalHotkeysEnabled).toBe('boolean');
@@ -175,7 +175,7 @@ describe('Release Build: Wayland+KDE Hotkey Registration', () => {
             skipTest(this, 'Wayland+KDE portal detection', 'Not a Wayland session');
         }
 
-        expect(status.waylandStatus.desktopEnvironment).toBe('kde');
+        expect(status.waylandStatus.browserEnvironment).toBe('kde');
 
         const deVersion = status.waylandStatus.deVersion;
         const majorVersion = deVersion ? parseInt(deVersion, 10) : NaN;
@@ -295,13 +295,13 @@ describe('Release Build: Wayland+KDE Portal Signal Tracking', () => {
             !waylandStatus.isLinux ||
             !waylandStatus.isWayland ||
             !waylandStatus.portalAvailable ||
-            waylandStatus.desktopEnvironment !== 'kde';
+            waylandStatus.browserEnvironment !== 'kde';
 
         if (shouldSkip) {
             skipTest(
                 this,
                 'Wayland+KDE D-Bus signal tracking',
-                `Requires Wayland+KDE+portal (linux=${waylandStatus.isLinux}, wayland=${waylandStatus.isWayland}, portal=${waylandStatus.portalAvailable}, de=${waylandStatus.desktopEnvironment})`
+                `Requires Wayland+KDE+portal (linux=${waylandStatus.isLinux}, wayland=${waylandStatus.isWayland}, portal=${waylandStatus.portalAvailable}, de=${waylandStatus.browserEnvironment})`
             );
         }
 
@@ -334,13 +334,13 @@ describe('Release Build: Wayland+KDE Portal Signal Tracking', () => {
             !waylandStatus.isLinux ||
             !waylandStatus.isWayland ||
             !waylandStatus.portalAvailable ||
-            waylandStatus.desktopEnvironment !== 'kde';
+            waylandStatus.browserEnvironment !== 'kde';
 
         if (shouldSkip) {
             skipTest(
                 this,
                 'Wayland+KDE portal activation signals',
-                `Requires Wayland+KDE+portal (linux=${waylandStatus.isLinux}, wayland=${waylandStatus.isWayland}, portal=${waylandStatus.portalAvailable}, de=${waylandStatus.desktopEnvironment})`
+                `Requires Wayland+KDE+portal (linux=${waylandStatus.isLinux}, wayland=${waylandStatus.isWayland}, portal=${waylandStatus.portalAvailable}, de=${waylandStatus.browserEnvironment})`
             );
         }
 

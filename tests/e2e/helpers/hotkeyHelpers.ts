@@ -313,7 +313,7 @@ export async function getHotkeyActionState(hotkeyId: string): Promise<HotkeyActi
  */
 export interface WaylandStatus {
     isWayland: boolean;
-    desktopEnvironment: string;
+    browserEnvironment: string;
     deVersion: string | null;
     portalAvailable: boolean;
     portalMethod: string;
@@ -456,7 +456,7 @@ export async function getWaylandStatusForSkipping(): Promise<{
     isLinux: boolean;
     isWayland: boolean;
     portalAvailable: boolean;
-    desktopEnvironment: string;
+    browserEnvironment: string;
 }> {
     const status = await browser.electron.execute(() => {
         return (global as { appContext?: any }).appContext?.hotkeyManager?.getPlatformHotkeyStatus?.() ?? null;
@@ -469,7 +469,7 @@ export async function getWaylandStatusForSkipping(): Promise<{
             isLinux,
             isWayland: false,
             portalAvailable: false,
-            desktopEnvironment: 'unknown',
+            browserEnvironment: 'unknown',
         };
     }
 
@@ -477,6 +477,6 @@ export async function getWaylandStatusForSkipping(): Promise<{
         isLinux,
         isWayland: status.waylandStatus?.isWayland ?? false,
         portalAvailable: status.waylandStatus?.portalAvailable ?? false,
-        desktopEnvironment: status.waylandStatus?.desktopEnvironment ?? 'unknown',
+        browserEnvironment: status.waylandStatus?.browserEnvironment ?? 'unknown',
     };
 }

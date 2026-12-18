@@ -62,7 +62,7 @@ describe('Wayland Hotkey Registration', () => {
         // Verify waylandStatus object exists and has expected fields
         expect(status.waylandStatus).toBeDefined();
         expect(typeof status.waylandStatus.isWayland).toBe('boolean');
-        expect(typeof status.waylandStatus.desktopEnvironment).toBe('string');
+        expect(typeof status.waylandStatus.browserEnvironment).toBe('string');
         expect(typeof status.waylandStatus.portalAvailable).toBe('boolean');
         expect(typeof status.waylandStatus.portalMethod).toBe('string');
 
@@ -102,7 +102,7 @@ describe('Wayland Hotkey Registration', () => {
             skipTest(
                 this,
                 'Wayland+KDE hotkeys',
-                `Portal not available (DE=${status.waylandStatus.desktopEnvironment}, portalMethod=${status.waylandStatus.portalMethod})`
+                `Portal not available (DE=${status.waylandStatus.browserEnvironment}, portalMethod=${status.waylandStatus.portalMethod})`
             );
             return;
         }
@@ -150,7 +150,7 @@ describe('Wayland Hotkey Registration', () => {
 
         console.log('✓ Non-Wayland Linux correctly has hotkeys disabled');
         console.log(
-            `   DE: ${status.waylandStatus.desktopEnvironment}, Portal method: ${status.waylandStatus.portalMethod}`
+            `   DE: ${status.waylandStatus.browserEnvironment}, Portal method: ${status.waylandStatus.portalMethod}`
         );
     });
 });
@@ -495,13 +495,13 @@ describe('D-Bus Activation Signal Tracking (Test-Only)', () => {
             !waylandStatus.isLinux ||
             !waylandStatus.isWayland ||
             !waylandStatus.portalAvailable ||
-            waylandStatus.desktopEnvironment !== 'kde';
+            waylandStatus.browserEnvironment !== 'kde';
 
         if (shouldSkip) {
             skipTest(
                 this,
                 'D-Bus signal tracking enabled',
-                `Requires Wayland+KDE+portal (linux=${waylandStatus.isLinux}, wayland=${waylandStatus.isWayland}, portal=${waylandStatus.portalAvailable}, de=${waylandStatus.desktopEnvironment})`
+                `Requires Wayland+KDE+portal (linux=${waylandStatus.isLinux}, wayland=${waylandStatus.isWayland}, portal=${waylandStatus.portalAvailable}, de=${waylandStatus.browserEnvironment})`
             );
             return;
         }

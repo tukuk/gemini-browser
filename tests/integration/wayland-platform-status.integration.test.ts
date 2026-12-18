@@ -30,7 +30,7 @@ describe('Platform Hotkey Status IPC', () => {
     async function getWaylandStatus(): Promise<{
         isWayland: boolean;
         portalAvailable: boolean;
-        desktopEnvironment: string;
+        browserEnvironment: string;
         isLinux: boolean;
     }> {
         const status = await browser.electron.execute(() => {
@@ -40,13 +40,13 @@ describe('Platform Hotkey Status IPC', () => {
         const isLinux = await browser.electron.execute(() => process.platform === 'linux');
 
         if (!status) {
-            return { isWayland: false, portalAvailable: false, desktopEnvironment: 'unknown', isLinux };
+            return { isWayland: false, portalAvailable: false, browserEnvironment: 'unknown', isLinux };
         }
 
         return {
             isWayland: status.waylandStatus?.isWayland ?? false,
             portalAvailable: status.waylandStatus?.portalAvailable ?? false,
-            desktopEnvironment: status.waylandStatus?.desktopEnvironment ?? 'unknown',
+            browserEnvironment: status.waylandStatus?.browserEnvironment ?? 'unknown',
             isLinux,
         };
     }
@@ -118,7 +118,7 @@ describe('Platform Hotkey Status IPC', () => {
 
             // Validate waylandStatus shape
             expect(typeof status.waylandStatus.isWayland).toBe('boolean');
-            expect(typeof status.waylandStatus.desktopEnvironment).toBe('string');
+            expect(typeof status.waylandStatus.browserEnvironment).toBe('string');
             // deVersion can be string | null
             expect(status.waylandStatus.deVersion === null || typeof status.waylandStatus.deVersion === 'string').toBe(
                 true
@@ -193,15 +193,15 @@ describe('Platform Hotkey Status IPC', () => {
             }
         });
 
-        it('desktopEnvironment is a valid value', async () => {
+        it('browserEnvironment is a valid value', async () => {
             const status = await browser.execute(async () => {
                 const api = (window as any).electronAPI;
                 return await api.getPlatformHotkeyStatus();
             });
 
-            // Valid desktop environment values per type definition
+            // Valid browser environment values per type definition
             const validDEs = ['kde', 'gnome', 'hyprland', 'sway', 'cosmic', 'deepin', 'unknown'];
-            expect(validDEs).toContain(status.waylandStatus.desktopEnvironment);
+            expect(validDEs).toContain(status.waylandStatus.browserEnvironment);
         });
 
         it('portalMethod is a valid value', async () => {
@@ -274,7 +274,7 @@ describe('Platform Hotkey Status IPC', () => {
                 !waylandStatus.isLinux ||
                 !waylandStatus.isWayland ||
                 !waylandStatus.portalAvailable ||
-                waylandStatus.desktopEnvironment !== 'kde';
+                waylandStatus.browserEnvironment !== 'kde';
 
             if (shouldSkip) {
                 this.skip();

@@ -458,7 +458,7 @@ describe('NotificationManager', () => {
 
             expect(mockNotification).toHaveBeenCalledWith(
                 expect.objectContaining({
-                    title: 'Gemini Desktop',
+                    title: 'Ruang',
                     body: 'Response ready',
                     silent: false,
                     icon: expect.any(String),

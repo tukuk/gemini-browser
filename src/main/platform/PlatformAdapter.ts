@@ -39,7 +39,7 @@ export interface PlatformAdapter {
 
     /**
      * Apply platform-specific app configuration at startup.
-     * For Linux: sets app name, WM_CLASS, desktop name, Wayland logging.
+     * For Linux: sets app name, WM_CLASS, browser name, Wayland logging.
      * For Windows/macOS: sets display name.
      */
     applyAppConfiguration(app: Electron.App, logger: Logger): void;
@@ -95,7 +95,7 @@ export interface PlatformAdapter {
 
     /**
      * Get additional platform-specific window configuration for the main window.
-     * Linux adapters return `{ wmClass: 'gemini-desktop' }`; others return `{}`.
+     * Linux adapters return `{ wmClass: 'ruang-browser' }`; others return `{}`.
      */
     getMainWindowPlatformConfig(): MainWindowPlatformConfig;
 

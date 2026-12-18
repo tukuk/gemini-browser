@@ -53,5 +53,5 @@ echo "KDE Version: $KDE_SESSION_VERSION"
 
 ## Notes
 
-- If the portal dialog never appears, verify `xdg-desktop-portal` and `xdg-desktop-portal-kde` are running.
+- If the portal dialog never appears, verify `xdg-browser-portal` and `xdg-browser-portal-kde` are running.
 - For debug logging and signal tracking, use [docs/WAYLAND_TESTING_RUNBOOK.md](./WAYLAND_TESTING_RUNBOOK.md).

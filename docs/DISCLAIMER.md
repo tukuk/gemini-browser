@@ -9,7 +9,7 @@ This application is an **UNOFFICIAL** project and is **NOT** affiliated with, en
 - **Gemini** is a registered trademark of Google LLC.
 - **Google** is a registered trademark of Google LLC.
 
-This software is a third-party desktop client and is not a Google product.
+This software is a third-party browser client and is not a Google product.
 
 ---
 

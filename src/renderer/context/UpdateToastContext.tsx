@@ -4,6 +4,7 @@ import { useUpdateNotifications } from '../hooks/useUpdateNotifications';
 import type { UpdateNotificationState } from '../hooks/useUpdateNotifications';
 import type { ToastType, ToastAction } from '../components/toast/Toast';
 import { getReleaseNotesUrl } from '../../shared/utils/releaseNotes';
+import { APP_NAME } from '../../shared/constants/app';
 
 interface UpdateToastContextType extends UpdateNotificationState {
     dismissNotification: () => void;
@@ -78,7 +79,7 @@ function getMessage(
         case 'error':
             return errorMessage || 'An error occurred while updating.';
         case 'not-available':
-            return `Gemini Desktop is up to date (v${version}).`;
+            return `${APP_NAME} is up to date (v${version}).`;
         case 'progress':
             return typeof downloadProgress === 'number'
                 ? `Downloading... ${Math.round(downloadProgress)}%`

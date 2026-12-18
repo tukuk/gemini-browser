@@ -15,6 +15,7 @@
  */
 
 import { motion, AnimatePresence } from 'framer-motion';
+import { APP_NAME } from '../../../shared/constants/app';
 import { Toast, ToastType, ToastAction } from './Toast';
 import './UpdateToast.css';
 
@@ -22,12 +23,7 @@ import './UpdateToast.css';
  * Update notification types
  */
 export type UpdateNotificationType =
-    | 'available'
-    | 'downloaded'
-    | 'error'
-    | 'not-available'
-    | 'progress'
-    | 'manual-available';
+    'available' | 'downloaded' | 'error' | 'not-available' | 'progress' | 'manual-available';
 
 /**
  * Update information from electron-updater
@@ -175,7 +171,7 @@ export function UpdateToast({
             case 'error':
                 return errorMessage || 'An error occurred while updating.';
             case 'not-available':
-                return `Gemini Desktop is up to date (v${version}).`;
+                return `${APP_NAME} is up to date (v${version}).`;
             case 'progress':
                 return typeof downloadProgress === 'number'
                     ? `Downloading... ${Math.round(downloadProgress)}%`

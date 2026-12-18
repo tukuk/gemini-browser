@@ -72,7 +72,7 @@ describe('constants.ts Wayland exports', () => {
         it('should return WaylandStatus from getWaylandStatus', async () => {
             const mockStatus = {
                 isWayland: true,
-                desktopEnvironment: 'kde' as const,
+                browserEnvironment: 'kde' as const,
                 deVersion: '6',
                 portalAvailable: true,
                 portalMethod: 'chromium-flag' as const,
@@ -92,7 +92,7 @@ describe('constants.ts Wayland exports', () => {
         it('should cache the result on subsequent calls', async () => {
             const mockStatus = {
                 isWayland: true,
-                desktopEnvironment: 'kde' as const,
+                browserEnvironment: 'kde' as const,
                 deVersion: '5',
                 portalAvailable: true,
                 portalMethod: 'none' as const,

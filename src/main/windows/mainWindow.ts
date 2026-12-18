@@ -29,6 +29,7 @@ import type { PlatformAdapter } from '../platform/PlatformAdapter';
 import { getPlatformAdapter } from '../platform/platformAdapterFactory';
 import type { TabShortcutPayload } from '../../shared/types/tabs';
 import { PROJECT_TOOL_LINKS } from '../../shared/constants/urls';
+import { APP_NAME } from '../../shared/constants/app';
 
 /**
  * Main application window.
@@ -80,7 +81,7 @@ export default class MainWindow extends BaseWindow {
         const platformConfig = this.adapter.getMainWindowPlatformConfig();
         this.windowConfig = {
             ...MAIN_WINDOW_CONFIG,
-            title: 'Gemini Desktop',
+            title: APP_NAME,
             ...(platformConfig.wmClass ? { wmClass: platformConfig.wmClass } : {}),
             titleBarStyle: getTitleBarStyle(),
             icon: getIconPath(),
@@ -121,11 +122,6 @@ export default class MainWindow extends BaseWindow {
         this.logger.debug('MainWindow.create() called');
         const win = this.createWindow();
         this.logger.debug('createWindow() returned');
-
-        if (this.isDev && this.window) {
-            this.logger.debug('Opening dev tools');
-            this.window.webContents.openDevTools();
-        }
 
         if (!options?.startHidden) {
             this.window?.once('ready-to-show', () => {
@@ -580,7 +576,7 @@ export default class MainWindow extends BaseWindow {
 
         // Pipe subframe console messages to Electron main process terminal
         this.window.webContents.on('console-message', (_event, _level, message, line, _sourceId) => {
-            if (message.includes('[GeminiDesktop]') || message.includes('[GeminiEnter]')) {
+            if (message.includes('[Ruang]') || message.includes('[GeminiEnter]')) {
                 this.logger.log(`[Iframe Console] ${message} (line ${line})`);
             }
         });
@@ -623,7 +619,7 @@ export default class MainWindow extends BaseWindow {
     }
 
     /**
-     * Inject desktop enhancements and project links into the Gemini subframe.
+     * Inject browser enhancements and project links into the Gemini subframe.
      * Checks user preferences from store before injecting.
      */
     private injectGeminiScripts(frame: Electron.WebFrameMain): void {
@@ -646,18 +642,18 @@ export default class MainWindow extends BaseWindow {
     'use strict';
     
     // Prevent duplicate injections
-    if (window.__geminiDesktopInjected) {
-        console.log('[GeminiDesktop] Scripts already injected.');
+    if (window.__ruangInjected) {
+        console.log('[Ruang] Scripts already injected.');
         return;
     }
-    window.__geminiDesktopInjected = true;
+    window.__ruangInjected = true;
 
     const smartEnterEnabled = ${smartEnterEnabled};
     const scrollToBottomButtonEnabled = ${scrollToBottomButtonEnabled};
     const projectToolLinks = ${projectToolLinks};
 
-    console.log('[GeminiDesktop] Smart Enter enabled:', smartEnterEnabled);
-    console.log('[GeminiDesktop] Scroll to Bottom button enabled:', scrollToBottomButtonEnabled);
+    console.log('[Ruang] Smart Enter enabled:', smartEnterEnabled);
+    console.log('[Ruang] Scroll to Bottom button enabled:', scrollToBottomButtonEnabled);
 
     // ==========================================
     // Helper Functions (Shadow DOM Support)
@@ -833,13 +829,13 @@ export default class MainWindow extends BaseWindow {
                     btn.click();
                     enterQueued = false;
                     clearInterval(retry);
-                    console.log('[GeminiDesktop] Submitted queued message.');
+                    console.log('[Ruang] Submitted queued message.');
                     return;
                 }
                 if (attempts > 30) {
                     enterQueued = false;
                     clearInterval(retry);
-                    console.warn('[GeminiDesktop] Button stayed disabled after 30 attempts.');
+                    console.warn('[Ruang] Button stayed disabled after 30 attempts.');
                 }
             }, 150);
         }
@@ -851,14 +847,14 @@ export default class MainWindow extends BaseWindow {
                 if (!enterQueued) { clearInterval(poll); return; }
                 if (!isUploading(container)) {
                     clearInterval(poll);
-                    console.log('[GeminiDesktop] Upload complete, triggering submission.');
+                    console.log('[Ruang] Upload complete, triggering submission.');
                     retrySubmit(container);
                     return;
                 }
                 if (elapsed > 30000) { // 30s timeout
                     enterQueued = false;
                     clearInterval(poll);
-                    console.warn('[GeminiDesktop] Upload timed out.');
+                    console.warn('[Ruang] Upload timed out.');
                 }
             }, 100);
         }
@@ -898,7 +894,7 @@ export default class MainWindow extends BaseWindow {
 
             const ignored = isExcluded(active) || isExcluded(target);
 
-            console.log('[GeminiDesktop] Enter KeyDown event. ' + 
+            console.log('[Ruang] Enter KeyDown event. ' +
                         'Target: ' + (target ? target.tagName : 'null') + 
                         ' (class="' + (target ? target.className : '') + '"' +
                         ' contenteditable="' + (target ? target.getAttribute('contenteditable') : '') + '"' +
@@ -910,7 +906,7 @@ export default class MainWindow extends BaseWindow {
                         'ignored: ' + ignored);
 
             if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) {
-                console.log('[GeminiDesktop] Modifier key pressed, ignoring.');
+                console.log('[Ruang] Modifier key pressed, ignoring.');
                 return;
             }
 
@@ -932,7 +928,7 @@ export default class MainWindow extends BaseWindow {
             };
 
             if (active && isEditable(active) && !isPromptEditor(active)) {
-                console.log('[GeminiDesktop] Enter pressed in another input element, ignoring.');
+                console.log('[Ruang] Enter pressed in another input element, ignoring.');
                 return;
             }
 
@@ -947,7 +943,7 @@ export default class MainWindow extends BaseWindow {
             const attached = hasAttachment(container);
             const uploading = isUploading(container);
 
-            console.log('[GeminiDesktop] Queue checks:', {
+            console.log('[Ruang] Queue checks:', {
                 empty,
                 attached,
                 uploading,
@@ -955,7 +951,7 @@ export default class MainWindow extends BaseWindow {
             });
 
             if ((!empty || attached) && uploading) {
-                console.log('[GeminiDesktop] Submission intercepted & queued.');
+                console.log('[Ruang] Submission intercepted & queued.');
                 e.preventDefault();
                 e.stopPropagation();
                 if (!enterQueued) {
@@ -963,7 +959,7 @@ export default class MainWindow extends BaseWindow {
                     pollForUploadDone(container);
                 }
             } else {
-                console.log('[GeminiDesktop] Not queued. (Not uploading or input completely empty with no attachments)');
+                console.log('[Ruang] Not queued. (Not uploading or input completely empty with no attachments)');
             }
         }, true);
     }
@@ -997,7 +993,7 @@ export default class MainWindow extends BaseWindow {
                 window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
             });
             document.body.appendChild(btn);
-            console.log('[GeminiDesktop] Scroll button added.');
+            console.log('[Ruang] Scroll button added.');
         }
 
         const observer = new MutationObserver(() => {
@@ -1010,13 +1006,13 @@ export default class MainWindow extends BaseWindow {
     }
 
     // ==========================================
-    // 3. Gemini Desktop Projects & Tools panel
+    // 3. Ruang Projects & Tools panel
     // ==========================================
     function addProjectToolsPanel() {
-        if (!document.body || document.getElementById('gemini-desktop-project-tools')) return;
+        if (!document.body || document.getElementById('ruang-project-tools')) return;
 
         const container = document.createElement('div');
-        container.id = 'gemini-desktop-project-tools';
+        container.id = 'ruang-project-tools';
         Object.assign(container.style, {
             position: 'fixed', bottom: '140px', right: '20px', zIndex: '999999',
             fontFamily: 'Google Sans, Roboto, sans-serif', color: '#e8eaed'
@@ -1025,7 +1021,7 @@ export default class MainWindow extends BaseWindow {
         const toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.textContent = 'Projects & Tools';
-        toggle.setAttribute('aria-label', 'Open Gemini Desktop projects and tools');
+        toggle.setAttribute('aria-label', 'Open Ruang projects and tools');
         toggle.setAttribute('aria-expanded', 'false');
         Object.assign(toggle.style, {
             padding: '10px 14px', borderRadius: '20px', border: '1px solid #5f6368',
@@ -1034,7 +1030,7 @@ export default class MainWindow extends BaseWindow {
         });
 
         const panel = document.createElement('section');
-        panel.setAttribute('aria-label', 'Gemini Desktop projects and tools');
+        panel.setAttribute('aria-label', 'Ruang projects and tools');
         Object.assign(panel.style, {
             display: 'none', position: 'absolute', right: '0', bottom: '48px',
             width: 'min(300px, calc(100vw - 40px))', maxHeight: 'min(60vh, 480px)',
@@ -1091,7 +1087,7 @@ export default class MainWindow extends BaseWindow {
 
     addProjectToolsPanel();
     const projectToolsObserver = new MutationObserver(() => {
-        if (!document.getElementById('gemini-desktop-project-tools')) {
+        if (!document.getElementById('ruang-project-tools')) {
             addProjectToolsPanel();
         }
     });

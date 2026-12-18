@@ -19,8 +19,9 @@ Primary files and folders:
 All managers are injected via `ApplicationContext`. Do not use global mutable manager singletons.
 For architecture details, see `docs/ARCHITECTURE.md` (Manager Architecture section).
 Keep native menu entries in `MenuManager` synchronized with the custom titlebar definitions in `src/renderer/components/titlebar/useMenuDefinitions.ts`; share fixed external project URLs from `src/shared/constants/urls.ts`.
-`MainWindow` injects the Gemini Desktop project-tools panel only into `gemini.google.com` frames; build its links from `PROJECT_TOOL_LINKS` and create DOM nodes safely rather than interpolating HTML.
-The optional coding workspace is handled by `WorkspaceIpcHandler`; keep its folder picker, main-window sender check, path validation, and size limits in the main process. Never expose raw filesystem APIs to renderer code.
+Developer Tools must not open automatically when creating a window; they remain available from the View menu and an explicit workspace preview action. The main process changes the visible product name to Ruang but intentionally retains the legacy user-data path.
+`MainWindow` injects the project-tools panel only into `gemini.google.com` frames; build its links from `PROJECT_TOOL_LINKS` and create DOM nodes safely rather than interpolating HTML.
+The optional coding workspace is handled by `WorkspaceIpcHandler`; keep its folder picker, main-window sender check, path validation, and size limits in the main process. User-started scripts and terminal sessions must be tied to the selected workspace and stopped when it changes or closes.
 
 ## IPC Handler Pattern
 

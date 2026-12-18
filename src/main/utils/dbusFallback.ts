@@ -17,7 +17,7 @@
  * - **Error containment**: All D-Bus errors are caught and never thrown
  *
  * @module DBusFallback
- * @see https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html
+ * @see https://flatpak.github.io/xdg-browser-portal/docs/doc-org.freebrowser.portal.GlobalShortcuts.html
  */
 
 import { createLogger } from './logger';
@@ -95,9 +95,9 @@ interface PortalShortcutSignalPayload {
 /** Whether to enable verbose D-Bus debug logging (heartbeat, message body dumps) */
 const DEBUG_DBUS = process.env.DEBUG_DBUS === '1' || process.env.DEBUG_DBUS === 'true';
 
-const PORTAL_BUS_NAME = 'org.freedesktop.portal.Desktop';
-const PORTAL_OBJECT_PATH = '/org/freedesktop/portal/desktop';
-const GLOBAL_SHORTCUTS_INTERFACE = 'org.freedesktop.portal.GlobalShortcuts';
+const PORTAL_BUS_NAME = 'org.freebrowser.portal.Desktop';
+const PORTAL_OBJECT_PATH = '/org/freebrowser/portal/browser';
+const GLOBAL_SHORTCUTS_INTERFACE = 'org.freebrowser.portal.GlobalShortcuts';
 
 /** D-Bus signal message type constant */
 const DBUS_MESSAGE_TYPE_SIGNAL = 4;
@@ -124,7 +124,7 @@ const RESPONSE_TIMEOUT_MS = 30_000;
  * XDG spec modifiers (from xkbcommon-names.h):
  *   CTRL, ALT, SHIFT, NUM, LOGO
  *
- * @see https://specifications.freedesktop.org/shortcuts-spec/latest/
+ * @see https://specifications.freebrowser.org/shortcuts-spec/latest/
  */
 const ELECTRON_TO_XDG_MODIFIERS: Record<string, string> = {
     commandorcontrol: 'CTRL',
@@ -387,7 +387,7 @@ function waitForPortalResponse(
             if (
                 msg.type === DBUS_MESSAGE_TYPE_SIGNAL &&
                 msg.path === requestPath &&
-                msg.interface === 'org.freedesktop.portal.Request' &&
+                msg.interface === 'org.freebrowser.portal.Request' &&
                 msg.member === 'Response'
             ) {
                 clearTimeout(timeout);
@@ -445,11 +445,11 @@ export async function isDBusFallbackAvailable(): Promise<boolean> {
 
         try {
             const proxyObj = await bus.getProxyObject(PORTAL_BUS_NAME, PORTAL_OBJECT_PATH);
-            const propsInterface = proxyObj.getInterface('org.freedesktop.DBus.Properties');
+            const propsInterface = proxyObj.getInterface('org.freebrowser.DBus.Properties');
 
             // Use type assertion since Properties interface has Get method
             const ifaces = await (propsInterface as { Get: (...args: unknown[]) => Promise<string[]> }).Get(
-                'org.freedesktop.portal.Desktop',
+                'org.freebrowser.portal.Desktop',
                 'Interfaces'
             );
 
@@ -545,7 +545,7 @@ export async function registerViaDBus(
         // ----------------------------------------------------------------
         const sessionHandleToken = `gemini_session_${Date.now()}`;
         const createHandleToken = `gemini_create_${Date.now()}`;
-        const createRequestPath = `/org/freedesktop/portal/desktop/request/${sender}/${createHandleToken}`;
+        const createRequestPath = `/org/freebrowser/portal/browser/request/${sender}/${createHandleToken}`;
 
         // Start listening BEFORE making the call (Response is ephemeral)
         const createResponsePromise = waitForPortalResponse(connection, createRequestPath, RESPONSE_TIMEOUT_MS);
@@ -567,7 +567,7 @@ export async function registerViaDBus(
         // Extract session path from Response (more reliable than constructing it)
         const sessionHandleFromResponse = createResponse.results?.session_handle?.value as string | undefined;
         sessionPath =
-            sessionHandleFromResponse || `/org/freedesktop/portal/desktop/session/${sender}/${sessionHandleToken}`;
+            sessionHandleFromResponse || `/org/freebrowser/portal/browser/session/${sender}/${sessionHandleToken}`;
         logger.log(`Created portal session: ${sessionPath}`);
 
         // ----------------------------------------------------------------
@@ -649,7 +649,7 @@ export async function registerViaDBus(
         });
 
         const bindHandleToken = `gemini_bind_${Date.now()}`;
-        const bindRequestPath = `/org/freedesktop/portal/desktop/request/${sender}/${bindHandleToken}`;
+        const bindRequestPath = `/org/freebrowser/portal/browser/request/${sender}/${bindHandleToken}`;
 
         // Start listening for BindShortcuts Response BEFORE calling
         // NOTE: On KDE Plasma 6, BindShortcuts may show a user-approval dialog.

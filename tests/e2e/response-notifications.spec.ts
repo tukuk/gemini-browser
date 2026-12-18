@@ -789,7 +789,7 @@ describe('Response Notifications', () => {
                 };
             }, detectedPlatform);
 
-            // On all desktop platforms, notifications should be supported
+            // On all browser platforms, notifications should be supported
             // (may be disabled by user in OS settings, but API should exist)
             expect(result.isNotificationSupported).toBeDefined();
         });

@@ -1,6 +1,6 @@
 # Test Helpers
 
-Shared utilities for testing the Gemini Desktop application. These helpers reduce code duplication and ensure consistent test patterns across the codebase.
+Shared utilities for testing Ruang. These helpers reduce code duplication and ensure consistent test patterns across the codebase.
 
 ## Directory Structure
 
@@ -104,7 +104,7 @@ afterEach(() => {
 });
 ```
 
-The shared mock also provides `openWorkspace`, `getWorkspace`, `readWorkspaceFile`, `saveWorkspaceFile`, and `createWorkspaceFile` for coding workspace UI tests.
+The shared mock also provides the workspace file, script, terminal, task-event, and preview APIs for coding workspace UI tests.
 
 ## Harness Utilities
 

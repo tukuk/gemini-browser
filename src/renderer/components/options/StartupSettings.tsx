@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useState } from 'react';
 
+import { APP_NAME } from '../../../shared/constants/app';
 import { CapsuleToggle } from '../common/CapsuleToggle';
 import './StartupSettings.css';
 
@@ -91,7 +92,7 @@ export const StartupSettings = memo(function StartupSettings() {
                 checked={launchAtStartup}
                 onChange={handleLaunchAtStartupChange}
                 label="Launch at Startup"
-                description="Automatically start Gemini Desktop when you log in to your computer"
+                description={`Automatically start ${APP_NAME} when you log in to your computer`}
                 testId="launch-at-startup-toggle"
             />
 

@@ -65,7 +65,7 @@ describe('Wayland Hotkey Coordination', () => {
 
     const defaultWaylandStatus: WaylandStatus = {
         isWayland: false,
-        desktopEnvironment: 'unknown',
+        browserEnvironment: 'unknown',
         deVersion: null,
         portalAvailable: false,
         portalMethod: 'none',
@@ -219,7 +219,7 @@ describe('Wayland Hotkey Coordination', () => {
             expect(globalShortcut.register).not.toHaveBeenCalled();
 
             const status = hotkeyManager.getPlatformHotkeyStatus();
-            expect(status.waylandStatus.desktopEnvironment).toBe('unknown');
+            expect(status.waylandStatus.browserEnvironment).toBe('unknown');
             expect(status.globalHotkeysEnabled).toBe(false);
         });
 
@@ -304,7 +304,7 @@ describe('Wayland Hotkey Coordination', () => {
             });
 
             expect(globalShortcut.register).not.toHaveBeenCalled();
-            expect(hotkeyManager.getPlatformHotkeyStatus().waylandStatus.desktopEnvironment).toBe('hyprland');
+            expect(hotkeyManager.getPlatformHotkeyStatus().waylandStatus.browserEnvironment).toBe('hyprland');
         });
 
         it('D-Bus direct path passes action callbacks map', async () => {
@@ -371,10 +371,10 @@ describe('Wayland Hotkey Coordination', () => {
             expect(status).toHaveProperty('registrationResults');
             expect(status).toHaveProperty('globalHotkeysEnabled');
             expect(status.waylandStatus.isWayland).toBe(true);
-            expect(status.waylandStatus.desktopEnvironment).toBe('kde');
+            expect(status.waylandStatus.browserEnvironment).toBe('kde');
         });
 
-        it('platform status includes GNOME desktop environment through coordination layer', () => {
+        it('platform status includes GNOME browser environment through coordination layer', () => {
             adapterForPlatform.linux = platformAdapterPresets.linuxWaylandGnome();
             setAdapterForCurrentPlatform();
 
@@ -390,11 +390,11 @@ describe('Wayland Hotkey Coordination', () => {
             const status: PlatformHotkeyStatus = hotkeyManager.getPlatformHotkeyStatus();
 
             expect(status.waylandStatus.isWayland).toBe(true);
-            expect(status.waylandStatus.desktopEnvironment).toBe('gnome');
+            expect(status.waylandStatus.browserEnvironment).toBe('gnome');
             expect(status.waylandStatus.portalAvailable).toBe(true);
         });
 
-        it('platform status includes unknown desktop environment through coordination layer', () => {
+        it('platform status includes unknown browser environment through coordination layer', () => {
             adapterForPlatform.linux = platformAdapterPresets.linuxWaylandUnknown();
             setAdapterForCurrentPlatform();
 
@@ -410,7 +410,7 @@ describe('Wayland Hotkey Coordination', () => {
             const status: PlatformHotkeyStatus = hotkeyManager.getPlatformHotkeyStatus();
 
             expect(status.waylandStatus.isWayland).toBe(true);
-            expect(status.waylandStatus.desktopEnvironment).toBe('unknown');
+            expect(status.waylandStatus.browserEnvironment).toBe('unknown');
             expect(status.waylandStatus.portalAvailable).toBe(true);
         });
 

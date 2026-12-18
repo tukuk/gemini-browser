@@ -369,7 +369,7 @@ describe('useMenuDefinitions', () => {
             const helpMenu = result.current[3];
             const aboutItem = helpMenu.items[3];
 
-            expect(aboutItem).toHaveProperty('label', 'About Gemini Desktop');
+            expect(aboutItem).toHaveProperty('label', 'About Ruang');
 
             if ('action' in aboutItem && aboutItem.action) {
                 aboutItem.action();

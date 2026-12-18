@@ -104,6 +104,14 @@ export const IPC_CHANNELS = {
     WORKSPACE_READ_FILE: 'workspace:read-file',
     WORKSPACE_SAVE_FILE: 'workspace:save-file',
     WORKSPACE_CREATE_FILE: 'workspace:create-file',
+    WORKSPACE_GET_SCRIPTS: 'workspace:get-scripts',
+    WORKSPACE_RUN_SCRIPT: 'workspace:run-script',
+    WORKSPACE_OPEN_TERMINAL: 'workspace:open-terminal',
+    WORKSPACE_WRITE_TERMINAL: 'workspace:write-terminal',
+    WORKSPACE_TOGGLE_DEVTOOLS: 'workspace:toggle-devtools',
+    WORKSPACE_STOP_SCRIPT: 'workspace:stop-script',
+    WORKSPACE_TASK_EVENT: 'workspace:task-event',
+    WORKSPACE_PREPARE_PREVIEW: 'workspace:prepare-preview',
 
     // Response Notifications
     RESPONSE_NOTIFICATIONS_GET_ENABLED: 'response-notifications:get-enabled',
@@ -134,6 +142,14 @@ export const IPC_CHANNELS = {
     // Platform Status
     PLATFORM_HOTKEY_STATUS_GET: 'platform:hotkey-status:get',
     PLATFORM_HOTKEY_STATUS_CHANGED: 'platform:hotkey-status:changed',
+
+    // Plugins
+    PLUGIN_LIST: 'plugin:list',
+    PLUGIN_INSTALL_FOLDER: 'plugin:install-folder',
+    PLUGIN_INSTALL_MANIFEST: 'plugin:install-manifest',
+    PLUGIN_TOGGLE: 'plugin:toggle',
+    PLUGIN_UNINSTALL: 'plugin:uninstall',
+    PLUGIN_READ_ENTRY: 'plugin:read-entry',
 
     // Test-only: D-Bus activation signal tracking (Wayland integration tests)
     DBUS_ACTIVATION_SIGNAL_STATS_GET: 'test:dbus:activation-signal-stats:get',

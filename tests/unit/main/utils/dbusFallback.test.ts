@@ -58,7 +58,7 @@ function simulatePortalResponse(requestPath: string, code: number, results: Reco
     const msg = {
         type: 4, // SIGNAL
         path: requestPath,
-        interface: 'org.freedesktop.portal.Request',
+        interface: 'org.freebrowser.portal.Request',
         member: 'Response',
         body: [code, results],
     };
@@ -122,7 +122,7 @@ describe('DBusFallback', () => {
 
         // Set up default mock implementations
         mockGetInterface.mockImplementation((iface: string) => {
-            if (iface === 'org.freedesktop.DBus.Properties') {
+            if (iface === 'org.freebrowser.DBus.Properties') {
                 return { Get: mockGet };
             }
             return {
@@ -139,12 +139,12 @@ describe('DBusFallback', () => {
         mockCreateSession.mockImplementation(async (options: Record<string, { value?: string }>) => {
             const handleToken = options?.handle_token?.value || 'token';
             const sessionToken = options?.session_handle_token?.value || 'session';
-            const requestPath = `/org/freedesktop/portal/desktop/request/1_42/${handleToken}`;
+            const requestPath = `/org/freebrowser/portal/browser/request/1_42/${handleToken}`;
 
             // Simulate the Response signal arriving asynchronously
             simulatePortalResponse(requestPath, 0, {
                 session_handle: {
-                    value: `/org/freedesktop/portal/desktop/session/1_42/${sessionToken}`,
+                    value: `/org/freebrowser/portal/browser/session/1_42/${sessionToken}`,
                 },
             });
 
@@ -160,7 +160,7 @@ describe('DBusFallback', () => {
                 options: Record<string, { value?: string }>
             ) => {
                 const handleToken = options?.handle_token?.value || 'bind_token';
-                const requestPath = `/org/freedesktop/portal/desktop/request/1_42/${handleToken}`;
+                const requestPath = `/org/freebrowser/portal/browser/request/1_42/${handleToken}`;
 
                 // Simulate Response signal for BindShortcuts
                 simulatePortalResponse(requestPath, 0, {
@@ -172,7 +172,7 @@ describe('DBusFallback', () => {
         );
 
         // Default: Properties interface returns GlobalShortcuts
-        mockGet.mockResolvedValue(['org.freedesktop.portal.GlobalShortcuts']);
+        mockGet.mockResolvedValue(['org.freebrowser.portal.GlobalShortcuts']);
 
         // Re-import the module to get fresh state
         vi.resetModules();
@@ -302,7 +302,7 @@ describe('DBusFallback', () => {
 
     describe('isDBusFallbackAvailable', () => {
         it('returns true when GlobalShortcuts interface is available', async () => {
-            mockGet.mockResolvedValue(['org.freedesktop.portal.GlobalShortcuts']);
+            mockGet.mockResolvedValue(['org.freebrowser.portal.GlobalShortcuts']);
 
             const result = await dbusFallback.isDBusFallbackAvailable();
 
@@ -319,7 +319,7 @@ describe('DBusFallback', () => {
         });
 
         it('returns false when portal does not have GlobalShortcuts interface', async () => {
-            mockGet.mockResolvedValue(['org.freedesktop.portal.FileChooser']);
+            mockGet.mockResolvedValue(['org.freebrowser.portal.FileChooser']);
 
             const result = await dbusFallback.isDBusFallbackAvailable();
 
@@ -328,7 +328,7 @@ describe('DBusFallback', () => {
 
         it('returns false when Properties.Get throws', async () => {
             mockGetInterface.mockImplementation((iface: string) => {
-                if (iface === 'org.freedesktop.DBus.Properties') {
+                if (iface === 'org.freebrowser.DBus.Properties') {
                     return {
                         Get: vi.fn().mockRejectedValue(new Error('Method not found')),
                     };
@@ -471,7 +471,7 @@ describe('DBusFallback', () => {
             for (const handler of busMessageHandlers) {
                 handler({
                     type: 4, // SIGNAL
-                    interface: 'org.freedesktop.portal.GlobalShortcuts',
+                    interface: 'org.freebrowser.portal.GlobalShortcuts',
                     member: 'Activated',
                     body: ['/session/path', 'quickChat', {}],
                 });
@@ -487,7 +487,7 @@ describe('DBusFallback', () => {
                 for (const handler of busMessageHandlers) {
                     handler({
                         type: 4,
-                        interface: 'org.freedesktop.portal.GlobalShortcuts',
+                        interface: 'org.freebrowser.portal.GlobalShortcuts',
                         member: 'Activated',
                         body: ['/session/path', 'quickChat', {}],
                     });
@@ -508,7 +508,7 @@ describe('DBusFallback', () => {
             for (const handler of busMessageHandlers) {
                 handler({
                     type: 4,
-                    interface: 'org.freedesktop.portal.GlobalShortcuts',
+                    interface: 'org.freebrowser.portal.GlobalShortcuts',
                     member: 'Activated',
                     body: ['/session/path', 'peekAndHide', {}],
                 });
@@ -531,7 +531,7 @@ describe('DBusFallback', () => {
             for (const handler of busMessageHandlers) {
                 handler({
                     type: 4,
-                    interface: 'org.freedesktop.portal.GlobalShortcuts',
+                    interface: 'org.freebrowser.portal.GlobalShortcuts',
                     member: 'Activated',
                     body: ['/session/path', 'unknownHotkey', {}],
                 });
@@ -555,7 +555,7 @@ describe('DBusFallback', () => {
             for (const handler of busMessageHandlers) {
                 handler({
                     type: 4,
-                    interface: 'org.freedesktop.portal.GlobalShortcuts',
+                    interface: 'org.freebrowser.portal.GlobalShortcuts',
                     member: 'Activated',
                     body: ['/session/path', 'quickChat', {}],
                 });
@@ -577,7 +577,7 @@ describe('DBusFallback', () => {
                 for (const handler of busMessageHandlers) {
                     handler({
                         type: 4,
-                        interface: 'org.freedesktop.portal.GlobalShortcuts',
+                        interface: 'org.freebrowser.portal.GlobalShortcuts',
                         member: 'Activated',
                         body: null as unknown as unknown[],
                     });
@@ -600,7 +600,7 @@ describe('DBusFallback', () => {
                 for (const handler of busMessageHandlers) {
                     handler({
                         type: 4,
-                        interface: 'org.freedesktop.portal.GlobalShortcuts',
+                        interface: 'org.freebrowser.portal.GlobalShortcuts',
                         member: 'Activated',
                         body: 'invalid-body' as unknown as unknown[],
                     });
@@ -623,7 +623,7 @@ describe('DBusFallback', () => {
                 for (const handler of busMessageHandlers) {
                     handler({
                         type: 4,
-                        interface: 'org.freedesktop.portal.GlobalShortcuts',
+                        interface: 'org.freebrowser.portal.GlobalShortcuts',
                         member: 'Activated',
                         body: ['/session/path', '', {}],
                     });
@@ -640,7 +640,7 @@ describe('DBusFallback', () => {
                 for (const handler of busMessageHandlers) {
                     handler({
                         type: 4,
-                        interface: 'org.freedesktop.portal.GlobalShortcuts',
+                        interface: 'org.freebrowser.portal.GlobalShortcuts',
                         member: 'Deactivated',
                         body: null as unknown as unknown[],
                     });
@@ -655,7 +655,7 @@ describe('DBusFallback', () => {
                 for (const handler of busMessageHandlers) {
                     handler({
                         type: 4,
-                        interface: 'org.freedesktop.portal.GlobalShortcuts',
+                        interface: 'org.freebrowser.portal.GlobalShortcuts',
                         member: 'Deactivated',
                         body: ['/session/path', 42, {}] as unknown as unknown[],
                     });
@@ -793,7 +793,7 @@ describe('DBusFallback', () => {
 
     describe('Error Handling', () => {
         it('catches D-Bus connection failure', async () => {
-            mockGetProxyObject.mockRejectedValue(new Error('org.freedesktop.DBus.Error.ServiceUnknown'));
+            mockGetProxyObject.mockRejectedValue(new Error('org.freebrowser.DBus.Error.ServiceUnknown'));
 
             const result = await dbusFallback.isDBusFallbackAvailable();
 
@@ -801,7 +801,7 @@ describe('DBusFallback', () => {
         });
 
         it('handles portal not available error', async () => {
-            mockGetProxyObject.mockRejectedValue(new Error('org.freedesktop.DBus.Error.NameHasNoOwner'));
+            mockGetProxyObject.mockRejectedValue(new Error('org.freebrowser.DBus.Error.NameHasNoOwner'));
 
             const results = await dbusFallback.registerViaDBus([
                 {
@@ -816,7 +816,7 @@ describe('DBusFallback', () => {
         });
 
         it('handles method call timeout', async () => {
-            mockCreateSession.mockRejectedValue(new Error('org.freedesktop.DBus.Error.Timeout'));
+            mockCreateSession.mockRejectedValue(new Error('org.freebrowser.DBus.Error.Timeout'));
 
             const results = await dbusFallback.registerViaDBus([
                 {
@@ -831,7 +831,7 @@ describe('DBusFallback', () => {
         });
 
         it('handles AccessDenied error during CreateSession', async () => {
-            mockCreateSession.mockRejectedValue(new Error('org.freedesktop.DBus.Error.AccessDenied'));
+            mockCreateSession.mockRejectedValue(new Error('org.freebrowser.DBus.Error.AccessDenied'));
 
             const results = await dbusFallback.registerViaDBus([
                 {
@@ -846,7 +846,7 @@ describe('DBusFallback', () => {
         });
 
         it('handles NoReply error during BindShortcuts', async () => {
-            mockBindShortcuts.mockRejectedValue(new Error('org.freedesktop.DBus.Error.NoReply'));
+            mockBindShortcuts.mockRejectedValue(new Error('org.freebrowser.DBus.Error.NoReply'));
 
             const results = await dbusFallback.registerViaDBus([
                 {
@@ -861,7 +861,7 @@ describe('DBusFallback', () => {
         });
 
         it('handles ServiceUnknown error during registerViaDBus', async () => {
-            mockGetProxyObject.mockRejectedValue(new Error('org.freedesktop.DBus.Error.ServiceUnknown'));
+            mockGetProxyObject.mockRejectedValue(new Error('org.freebrowser.DBus.Error.ServiceUnknown'));
 
             const results = await dbusFallback.registerViaDBus([
                 {
@@ -878,7 +878,7 @@ describe('DBusFallback', () => {
         it('handles CreateSession Response with non-zero code', async () => {
             mockCreateSession.mockImplementation(async (options: Record<string, { value?: string }>) => {
                 const handleToken = options?.handle_token?.value || 'token';
-                const requestPath = `/org/freedesktop/portal/desktop/request/1_42/${handleToken}`;
+                const requestPath = `/org/freebrowser/portal/browser/request/1_42/${handleToken}`;
                 simulatePortalResponse(requestPath, 2, {}); // code=2 means error
                 return requestPath;
             });
@@ -973,7 +973,7 @@ describe('DBusFallback', () => {
                     options: Record<string, { value?: string }>
                 ) => {
                     const handleToken = options?.handle_token?.value || 'bind_token';
-                    const requestPath = `/org/freedesktop/portal/desktop/request/1_42/${handleToken}`;
+                    const requestPath = `/org/freebrowser/portal/browser/request/1_42/${handleToken}`;
                     // Response code 2 = system error (all shortcuts fail)
                     simulatePortalResponse(requestPath, 2, {});
                     return requestPath;
@@ -1013,7 +1013,7 @@ describe('DBusFallback', () => {
 
         it('P0-2: should handle D-Bus connection drop during BindShortcuts gracefully', async () => {
             // BindShortcuts throws a connection error
-            mockBindShortcuts.mockRejectedValue(new Error('org.freedesktop.DBus.Error.NotConnected'));
+            mockBindShortcuts.mockRejectedValue(new Error('org.freebrowser.DBus.Error.NotConnected'));
 
             const testShortcuts = [
                 {
@@ -1057,7 +1057,7 @@ describe('DBusFallback', () => {
                         options: Record<string, { value?: string }>
                     ) => {
                         const handleToken = options?.handle_token?.value || 'bind_token';
-                        const requestPath = `/org/freedesktop/portal/desktop/request/1_42/${handleToken}`;
+                        const requestPath = `/org/freebrowser/portal/browser/request/1_42/${handleToken}`;
                         // User dismissed the portal approval dialog
                         simulatePortalResponse(requestPath, 1, {});
                         return requestPath;
@@ -1080,7 +1080,7 @@ describe('DBusFallback', () => {
                         options: Record<string, { value?: string }>
                     ) => {
                         const handleToken = options?.handle_token?.value || 'bind_token';
-                        const requestPath = `/org/freedesktop/portal/desktop/request/1_42/${handleToken}`;
+                        const requestPath = `/org/freebrowser/portal/browser/request/1_42/${handleToken}`;
                         // System error
                         simulatePortalResponse(requestPath, 2, {});
                         return requestPath;
@@ -1103,7 +1103,7 @@ describe('DBusFallback', () => {
                         options: Record<string, { value?: string }>
                     ) => {
                         const handleToken = options?.handle_token?.value || 'bind_token';
-                        const requestPath = `/org/freedesktop/portal/desktop/request/1_42/${handleToken}`;
+                        const requestPath = `/org/freebrowser/portal/browser/request/1_42/${handleToken}`;
                         simulatePortalResponse(requestPath, 1, {});
                         return requestPath;
                     }

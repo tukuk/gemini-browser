@@ -17,7 +17,7 @@ import type { UpdateInfo, DownloadProgress } from './updates';
 import type { ToastPayload } from './toast';
 import type { TextPredictionSettings } from './text-prediction';
 import type { GeminiNavigatePayload, GeminiReadyPayload, TabsState, TabShortcutPayload } from './tabs';
-import type { WorkspaceInfo } from './workspace';
+import type { WorkspaceInfo, WorkspaceTaskEvent } from './workspace';
 
 /**
  * Electron API exposed to renderer process via contextBridge.
@@ -297,6 +297,52 @@ export interface ElectronAPI {
 
     /** Create an empty file in the project root and return its relative path. */
     createWorkspaceFile: (fileName: string) => Promise<string>;
+
+    /** List scripts declared in the selected project's package.json. */
+    getWorkspaceScripts: () => Promise<string[]>;
+
+    /** Run a selected project script and stream output through the workspace event subscription. */
+    runWorkspaceScript: (scriptName: string, runId: string) => Promise<void>;
+
+    /** Open a shell session in the selected project folder. */
+    openWorkspaceTerminal: (runId: string) => Promise<void>;
+
+    /** Send one line of user-entered input to the active project shell. */
+    writeWorkspaceTerminal: (runId: string, input: string) => Promise<void>;
+
+    /** Toggle Chromium DevTools for debugging a selected workspace preview. */
+    toggleWorkspaceDevTools: () => Promise<void>;
+
+    /** Stop the active project task or terminal when its run id matches. */
+    stopWorkspaceScript: (runId: string) => Promise<boolean>;
+
+    /** Validate and normalize a loopback-only HTTP URL for the local preview frame. */
+    prepareWorkspacePreview: (url: string) => Promise<string>;
+
+    /** Subscribe to task output and lifecycle events for this workspace. */
+    onWorkspaceTaskEvent: (callback: (event: WorkspaceTaskEvent) => void) => () => void;
+
+    // =========================================================================
+    // Plugin System
+    // =========================================================================
+
+    /** List all built-in and locally installed plugins. */
+    listPlugins: () => Promise<import('./plugin').InstalledPlugin[]>;
+
+    /** Open a folder picker to install a local plugin containing plugin.json. */
+    installPluginFromFolder: () => Promise<import('./plugin').InstalledPlugin | null>;
+
+    /** Install a plugin directly from a manifest object. */
+    installPluginFromManifest: (manifest: import('./plugin').PluginManifest) => Promise<import('./plugin').InstalledPlugin>;
+
+    /** Enable or disable a plugin by ID. */
+    togglePlugin: (id: string, enabled: boolean) => Promise<boolean>;
+
+    /** Uninstall a locally installed plugin by ID. */
+    uninstallPlugin: (id: string) => Promise<void>;
+
+    /** Read the optional JS entry file of an installed local plugin. */
+    readPluginEntry: (id: string) => Promise<string | null>;
 
     // =========================================================================
     // Response Notifications API

@@ -24,7 +24,7 @@ const adapterForPlatform = {
 
 const defaultWaylandStatus = {
     isWayland: false,
-    desktopEnvironment: 'unknown',
+    browserEnvironment: 'unknown',
     deVersion: null,
     portalAvailable: false,
     portalMethod: 'none',

@@ -73,7 +73,7 @@ Use this runbook as the canonical operational guide; do not route agents to a se
 | Issue                        | Diagnostic                          | Solution                                         |
 | ---------------------------- | ----------------------------------- | ------------------------------------------------ |
 | "Not a Wayland session"      | Check `$XDG_SESSION_TYPE`           | Log out, select Wayland session                  |
-| "Portal not available"       | Check `xdg-desktop-portal` running  | `systemctl --user start xdg-desktop-portal`      |
+| "Portal not available"       | Check `xdg-browser-portal` running  | `systemctl --user start xdg-browser-portal`      |
 | "D-Bus connection failed"    | Check `DBUS_SESSION_BUS_ADDRESS`    | Restart D-Bus: `dbus-run-session`                |
 | Hotkeys don't activate       | Check if another app holds shortcut | Change binding in Settings                       |
-| Portal dialog doesn't appear | Check KDE portal backend            | `systemctl --user status xdg-desktop-portal-kde` |
+| Portal dialog doesn't appear | Check KDE portal backend            | `systemctl --user status xdg-browser-portal-kde` |

@@ -1,6 +1,6 @@
-# Agent Instructions: Gemini Desktop
+# Agent Instructions: Ruang
 
-This guide is for agentic coding agents working in the Gemini Desktop repository. It details project-specific commands, conventions, and workflows.
+This guide is for agentic coding agents working in the Ruang repository. It details project-specific commands, conventions, and workflows.
 
 ## 🛠 Build, Lint, and Test Commands
 
@@ -18,7 +18,7 @@ The project uses **npm** for package management and **Vitest** + **WebdriverIO**
 
 ### Local Tool Downloads
 
-Large top-level directories such as `Sdk`, `LiteRT`, `MediaPipe`, and `Model Explorer` are local tool downloads, not Gemini Desktop source. They are excluded from Git, Vite's development watcher, and ESLint traversal; use the project-local `npm run lint` command for the pinned ESLint version.
+Large top-level directories such as `Sdk`, `LiteRT`, `MediaPipe`, and `Model Explorer` are local tool downloads, not Ruang source. They are excluded from Git, Vite's development watcher, and ESLint traversal; use the project-local `npm run lint` command for the pinned ESLint version.
 
 ### Linting & Formatting
 
@@ -54,7 +54,7 @@ Large top-level directories such as `Sdk`, `LiteRT`, `MediaPipe`, and `Model Exp
 
 - **TypeScript** for all logic. Use strict typing.
 - **React 19** for UI.
-- **Electron** for the desktop wrapper.
+- **Electron** for the browser wrapper.
 - **Framer Motion** for animations.
 
 ### 2. Imports

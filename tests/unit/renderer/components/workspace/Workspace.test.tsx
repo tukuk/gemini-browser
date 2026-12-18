@@ -1,9 +1,9 @@
 /* @vitest-environment jsdom */
 
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { WorkspaceInfo } from '../../../../../src/shared/types/workspace';
+import type { WorkspaceInfo, WorkspaceTaskEvent } from '../../../../../src/shared/types/workspace';
 import { Workspace } from '../../../../../src/renderer/components/workspace/Workspace';
 import { setupMockElectronAPI } from '../../../../helpers/mocks';
 
@@ -78,9 +78,102 @@ describe('Workspace', () => {
 
         await clickEnabledFile('README.md');
 
-        await waitFor(() => expect(screen.getByRole('tab', { name: 'README.md' })).toHaveAttribute('aria-selected', 'true'));
+        await waitFor(() =>
+            expect(screen.getByRole('tab', { name: 'README.md' })).toHaveAttribute('aria-selected', 'true')
+        );
         expect(screen.getByRole('tab', { name: 'index.ts' })).toHaveAttribute('aria-selected', 'false');
         expect(api.readWorkspaceFile).toHaveBeenNthCalledWith(2, 'README.md');
+    });
+
+    it('filters project files and collapses directories in the explorer', async () => {
+        setupMockElectronAPI({ openWorkspace: vi.fn().mockResolvedValue(project) });
+        render(<Workspace />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Choose project' }));
+
+        const sourceDirectory = await screen.findByRole('treeitem', { name: 'src' });
+        expect(sourceDirectory).toHaveAttribute('aria-expanded', 'true');
+        fireEvent.click(sourceDirectory);
+        expect(sourceDirectory).toHaveAttribute('aria-expanded', 'false');
+        expect(screen.queryByRole('treeitem', { name: 'index.ts' })).not.toBeInTheDocument();
+
+        fireEvent.click(sourceDirectory);
+        expect(await screen.findByRole('treeitem', { name: 'index.ts' })).toBeInTheDocument();
+
+        fireEvent.change(screen.getByRole('searchbox', { name: 'Filter files' }), {
+            target: { value: 'readme' },
+        });
+        expect(screen.getByRole('treeitem', { name: 'README.md' })).toBeInTheDocument();
+        expect(screen.queryByRole('treeitem', { name: 'index.ts' })).not.toBeInTheDocument();
+    });
+
+    it('runs a selected project script, streams output, and stops the active task', async () => {
+        let emitTaskEvent: ((event: WorkspaceTaskEvent) => void) | null = null;
+        const api = setupMockElectronAPI({
+            openWorkspace: vi.fn().mockResolvedValue(project),
+            getWorkspaceScripts: vi.fn().mockResolvedValue(['build', 'dev']),
+            onWorkspaceTaskEvent: vi.fn((callback) => {
+                emitTaskEvent = callback;
+                return vi.fn();
+            }),
+        });
+        render(<Workspace />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Choose project' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Tools' }));
+        await screen.findByRole('option', { name: 'dev' });
+        fireEvent.change(screen.getByRole('combobox', { name: 'Project script' }), { target: { value: 'dev' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Run' }));
+
+        await waitFor(() => expect(api.runWorkspaceScript).toHaveBeenCalledWith('dev', expect.any(String)));
+        const runId = (api.runWorkspaceScript as ReturnType<typeof vi.fn>).mock.calls[0][1] as string;
+        act(() => emitTaskEvent?.({ runId, type: 'output', stream: 'stdout', text: 'server ready' }));
+        expect(await screen.findByText('server ready')).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+        await waitFor(() => expect(api.stopWorkspaceScript).toHaveBeenCalledWith(runId));
+    });
+
+    it('starts a terminal in the project workspace and sends one command at a time', async () => {
+        const api = setupMockElectronAPI({ openWorkspace: vi.fn().mockResolvedValue(project) });
+        render(<Workspace />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Choose project' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Tools' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Terminal' }));
+        fireEvent.change(screen.getByRole('textbox', { name: 'Terminal command' }), { target: { value: 'pwd' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+
+        await waitFor(() => expect(api.openWorkspaceTerminal).toHaveBeenCalledWith(expect.any(String)));
+        const runId = (api.openWorkspaceTerminal as ReturnType<typeof vi.fn>).mock.calls[0][0] as string;
+        await waitFor(() => expect(api.writeWorkspaceTerminal).toHaveBeenCalledWith(runId, 'pwd'));
+        expect(screen.getByRole('log', { name: 'Terminal output' })).toHaveTextContent('sample-project$ pwd');
+    });
+
+    it('shows a sandboxed preview only after the main process accepts its loopback URL', async () => {
+        const api = setupMockElectronAPI({
+            openWorkspace: vi.fn().mockResolvedValue(project),
+            prepareWorkspacePreview: vi.fn().mockImplementation((url: string) => {
+                if (!url.startsWith('http://localhost:')) {
+                    return Promise.reject(new Error('Preview is limited to loopback addresses.'));
+                }
+                return Promise.resolve(url);
+            }),
+        });
+        render(<Workspace />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Choose project' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Tools' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Preview' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Open preview' }));
+
+        const preview = await screen.findByTitle('sample-project local preview');
+        expect(api.prepareWorkspacePreview).toHaveBeenCalledWith('http://localhost:5173');
+        expect(preview).toHaveAttribute('sandbox', 'allow-forms allow-scripts');
+        expect(preview).toHaveAttribute('src', 'http://localhost:5173');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Debug preview' }));
+        await waitFor(() => expect(api.toggleWorkspaceDevTools).toHaveBeenCalledOnce());
     });
 
     it('keeps unsaved edits when switching between open file tabs', async () => {
@@ -97,9 +190,16 @@ describe('Workspace', () => {
         expect(await screen.findByText('Unsaved changes')).toBeInTheDocument();
 
         await clickEnabledFile('README.md');
-        await waitFor(() => expect(screen.getByRole('tab', { name: 'README.md' })).toHaveAttribute('aria-selected', 'true'));
+        await waitFor(() =>
+            expect(screen.getByRole('tab', { name: 'README.md' })).toHaveAttribute('aria-selected', 'true')
+        );
         fireEvent.click(screen.getByRole('tab', { name: 'index.ts, unsaved changes' }));
-        await waitFor(() => expect(screen.getByRole('tab', { name: 'index.ts, unsaved changes' })).toHaveAttribute('aria-selected', 'true'));
+        await waitFor(() =>
+            expect(screen.getByRole('tab', { name: 'index.ts, unsaved changes' })).toHaveAttribute(
+                'aria-selected',
+                'true'
+            )
+        );
 
         expect(confirm).not.toHaveBeenCalled();
         expect(screen.getByRole('textbox', { name: 'Code editor' })).toHaveTextContent('unsaved draft');

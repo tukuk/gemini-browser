@@ -23,11 +23,12 @@ import type {
     TrayIconFilename,
 } from '../types';
 import { APP_ID } from '../../utils/constants';
+import { LEGACY_APP_NAME } from '../../../shared/constants/app';
 
 /** Default WaylandStatus for non-Linux platforms */
 const DEFAULT_WAYLAND_STATUS: WaylandStatus = {
     isWayland: false,
-    desktopEnvironment: 'unknown',
+    browserEnvironment: 'unknown',
     deVersion: null,
     portalAvailable: false,
     portalMethod: 'none',
@@ -41,7 +42,7 @@ export class WindowsAdapter implements PlatformAdapter {
      * Sets the display name shown in the taskbar and window titles.
      */
     applyAppConfiguration(app: Electron.App, _logger: Logger): void {
-        app.setName('Gemini Desktop');
+        app.setName(LEGACY_APP_NAME);
     }
 
     /**

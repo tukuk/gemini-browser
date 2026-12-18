@@ -3,37 +3,43 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Gemini Desktop - Native AI client for Windows, macOS, & Linux</title>
-        <link rel="canonical" href="https://bwendell.github.io/gemini-desktop/" />
+        <title>Ruang — A Private Desktop Workspace</title>
+        <link rel="canonical" href="https://github.com/tukuk/gemini-browser" />
         <meta
             name="description"
-            content="Get the native desktop experience for Google Gemini on Windows, macOS, and Linux. Features global hotkeys, Spotlight-style Quick Chat, and zero data collection."
+            content="Ruang is an independent browser workspace for Google Gemini and local code projects, with no telemetry."
         />
         <meta
             name="keywords"
-            content="Gemini, Google Gemini, Desktop Client, Windows, macOS, Linux, Electron, AI, Artificial Intelligence, Wrapper, Productivity"
+            content="Ruang, Google Gemini, browser workspace, code editor, Windows, macOS, Linux, Electron"
         />
 
         <!-- Social Meta Tags -->
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://bwendell.github.io/gemini-desktop/" />
-        <meta property="og:title" content="Gemini Desktop - Native AI client for Windows, macOS, & Linux" />
+        <meta property="og:url" content="https://github.com/tukuk/gemini-browser" />
+        <meta property="og:title" content="Ruang — A Private Desktop Workspace" />
         <meta
             property="og:description"
-            content="The privacy-first, native desktop client for Google Gemini. Features global hotkeys, Spotlight-style Quick Chat, and zero data collection."
+            content="An independent browser workspace for Google Gemini and local projects, with no telemetry."
         />
-        <meta property="og:image" content="https://bwendell.github.io/gemini-desktop/assets/hero.png" />
+        <meta
+            property="og:image"
+            content="https://raw.githubusercontent.com/tukuk/gemini-browser/main/public/icon.png"
+        />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://bwendell.github.io/gemini-desktop/" />
-        <meta property="twitter:title" content="Gemini Desktop - Native AI client for Windows, macOS, & Linux" />
+        <meta property="twitter:url" content="https://github.com/tukuk/gemini-browser" />
+        <meta property="twitter:title" content="Ruang — A Private Desktop Workspace" />
         <meta
             property="twitter:description"
-            content="The privacy-first, native desktop client for Google Gemini. Features global hotkeys, Spotlight-style Quick Chat, and zero data collection."
+            content="An independent browser workspace for Google Gemini and local projects, with no telemetry."
         />
-        <meta property="twitter:image" content="https://bwendell.github.io/gemini-desktop/assets/hero.png" />
+        <meta
+            property="twitter:image"
+            content="https://raw.githubusercontent.com/tukuk/gemini-browser/main/public/icon.png"
+        />
 
-        <link rel="icon" href="assets/favicon.png" />
+        <link rel="icon" type="image/png" href="assets/ruang-icon.png" />
         <link rel="stylesheet" href="style.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,30 +55,34 @@
             {
                 "@context": "https://schema.org",
                 "@type": "SoftwareApplication",
-                "name": "Gemini Desktop",
+                "name": "Ruang",
                 "operatingSystem": "Windows, macOS, Linux",
                 "applicationCategory": "ProductivityApplication",
-                "description": "Native desktop client for Google Gemini with global hotkeys and privacy-first design.",
+                "description": "Independent browser workspace for Google Gemini and local projects.",
                 "offers": {
                     "@type": "Offer",
                     "price": "0",
                     "priceCurrency": "USD"
                 },
                 "author": {
-                    "@type": "Person",
-                    "name": "Ben Wendell"
+                    "@type": "Organization",
+                    "name": "Ruang contributors"
                 },
-                "url": "https://bwendell.github.io/gemini-desktop/"
+                "url": "https://github.com/tukuk/gemini-browser"
             }
         </script>
     </head>
     <body>
         <nav class="navbar">
-            <div class="logo"><i class="fa-solid fa-sparkles"></i> Gemini Desktop</div>
+            <div class="logo"><img src="assets/ruang-icon.png" alt="Ruang logo" width="32" height="32" /> Ruang</div>
             <div class="nav-links">
                 <a href="#features">Features</a>
                 <a href="#download">Download</a>
-                <a href="https://github.com/bwendell/gemini-desktop" target="_blank" class="github-link"
+                <a
+                    href="https://github.com/tukuk/gemini-browser"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="github-link"
                     ><i class="fa-brands fa-github"></i> GitHub</a
                 >
             </div>
@@ -93,30 +103,25 @@
                             font-size: 0.95rem;
                         "
                     >
-                        <strong>Project status:</strong> Gemini Desktop is on hiatus and not actively maintained
-                        (July&nbsp;2026). The app still works and downloads remain available.
-                        <a
-                            href="https://github.com/bwendell/gemini-desktop/issues/389"
-                            style="color: #ffd54f; text-decoration: underline"
-                            >Read the announcement</a
-                        >.
+                        <strong>Project status:</strong> Ruang is in development. Packaged releases are not published
+                        yet.
                     </div>
-                    <h1>Native Google Gemini Desktop Client: <span class="gradient-text">Gemini, but better.</span></h1>
+                    <h1>Ruang: <span class="gradient-text">a private browser workspace.</span></h1>
                     <p class="hero-subtitle">
-                        Experience Google Gemini as a native desktop app with global hotkeys, seamless workflow
-                        integration, and privacy at its core.
+                        Use Google Gemini alongside a local code editor, project tasks, terminal, and loopback-only live
+                        preview. Ruang collects no analytics.
                     </p>
                     <div class="cta-group">
-                        <a href="https://github.com/bwendell/gemini-desktop/releases/latest" class="btn btn-primary"
-                            ><i class="fa-brands fa-windows"></i> Download for Windows</a
+                        <a href="https://github.com/tukuk/gemini-browser" class="btn btn-primary"
+                            ><i class="fa-brands fa-github"></i> View source</a
                         >
-                        <a href="https://github.com/bwendell/gemini-desktop/releases/latest" class="btn btn-secondary"
-                            >Other Platforms</a
+                        <a href="https://github.com/tukuk/gemini-browser/releases" class="btn btn-secondary"
+                            >Releases</a
                         >
                     </div>
                 </div>
                 <div class="hero-image-container">
-                    <img src="assets/hero.png" alt="Gemini Desktop App Interface" class="hero-img" />
+                    <img src="assets/ruang-icon.png" alt="Original Ruang app icon" class="hero-img" />
                     <div class="glow-effect"></div>
                 </div>
             </div>
@@ -133,14 +138,10 @@
                     <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
                     <h3>Spotlight Quick Chat</h3>
                     <p>
-                        Press <code>Ctrl+Shift+Space</code> anywhere to summon a floating command center. Ask, copy, and
-                        dismiss without leaving your app.
+                        Press <code>Ctrl+Shift+Alt+Space</code> anywhere to summon Quick Chat. Ask, copy, and dismiss
+                        without leaving your app.
                     </p>
-                    <img
-                        src="assets/feature-quick-chat.png"
-                        alt="Gemini Desktop Quick Chat Feature"
-                        class="feature-img"
-                    />
+                    <div class="feature-visual-placeholder"><i class="fa-solid fa-bolt fa-3x"></i></div>
                 </div>
                 <div class="feature-card">
                     <div class="card-icon"><i class="fa-solid fa-user-secret"></i></div>
@@ -149,18 +150,14 @@
                         Need privacy? Press <code>Ctrl+Shift+Space</code> to instantly vanish the app to the tray. Your
                         chats are safe and out of sight.
                     </p>
-                    <img
-                        src="assets/feature-stealth.png"
-                        alt="Gemini Desktop Peek and Hide Feature"
-                        class="feature-img"
-                    />
+                    <div class="feature-visual-placeholder"><i class="fa-solid fa-eye-slash fa-3x"></i></div>
                 </div>
                 <div class="feature-card">
                     <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
-                    <h3>Native & Fast</h3>
+                    <h3>Local Code Workspace</h3>
                     <p>
-                        Not just a web wrapper. Global hotkeys, always-on-top mode, and system tray integration make it
-                        a true desktop citizen.
+                        Edit local project files, run declared scripts, use a basic terminal, and preview only loopback
+                        HTTP servers in a sandboxed frame.
                     </p>
                     <!-- Placeholder for standard aesthetic if no specific image -->
                     <div class="feature-visual-placeholder">
@@ -196,28 +193,12 @@
             </div>
         </section>
 
-        <section id="gallery" class="gallery">
-            <div class="section-header">
-                <h2>Experience the Future</h2>
-            </div>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="assets/settings-image.png" alt="Gemini Desktop Settings Interface" />
-                    <div class="gallery-caption">Advanced Customization</div>
-                </div>
-                <div class="gallery-item">
-                    <img src="assets/coding-mockup.png" alt="Gemini Desktop Coding Mode" />
-                    <div class="gallery-caption">Developer Focused</div>
-                </div>
-            </div>
-        </section>
-
         <section class="privacy" id="privacy">
             <div class="privacy-container">
                 <h2>Zero Telemetry. <br />100% Privacy.</h2>
                 <p>
-                    We don't collect your data. Authentication happens directly with Google. The code is open source for
-                    you to verify.
+                    Ruang has no telemetry or app backend. Google handles Gemini authentication; GitHub Releases is
+                    checked for update metadata. Project commands are user-started and run with your OS permissions.
                 </p>
                 <div class="privacy-badges">
                     <div class="badge"><i class="fa-solid fa-shield-halved"></i> No Tracking</div>
@@ -246,7 +227,7 @@
                     <h3>Regression Defense</h3>
                     <p>
                         Our comprehensive test suite runs on every change, catching potential regressions before they
-                        ever reach your desktop.
+                        ever reach your browser.
                     </p>
                 </div>
                 <div class="feature-card">
@@ -262,12 +243,16 @@
 
         <footer id="download">
             <div class="footer-content">
-                <div class="footer-logo">Gemini Desktop</div>
-                <p>The unofficial desktop client that gives you superpowers.</p>
+                <div class="footer-logo">Ruang</div>
+                <p>An independent workspace for Google Gemini and local projects.</p>
                 <div class="social-links">
-                    <a href="https://github.com/bwendell/gemini-desktop"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://github.com/tukuk/gemini-browser" aria-label="Ruang on GitHub"
+                        ><i class="fa-brands fa-github"></i
+                    ></a>
                 </div>
-                <p class="copyright">© 2025 Ben Wendell. Not affiliated with Google.</p>
+                <p class="copyright">
+                    Independent project; not affiliated with Google. Original upstream code © Ben Wendell under MIT.
+                </p>
             </div>
         </footer>
 
