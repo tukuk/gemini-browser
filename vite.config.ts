@@ -40,8 +40,10 @@ export default defineConfig(async () => ({
     // Vite options for Electron development
     clearScreen: false,
     server: {
-        port: 1420,
+        host: '0.0.0.0',
+        port: 3000,
         strictPort: true,
+        allowedHosts: true,
         watch: {
             ignored: [
                 '**/src/main/**',
